@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@matos_aventura - Compra y Reventa de Teléfonos Usados</title>
+    <style>
+        :root {
+            --bg-page: #f0f4ff;
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-subtle: #f8fafc;
+            --bg-hover: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --primary-bg: #eef2ff;
+            --accent: #ec4899;
+            --danger: #e11d48;
+            --danger-bg: #fff1f2;
+            --danger-border: #fecdd3;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --shadow-sm: 0 4px 14px -2px rgba(79, 70, 229, 0.08);
+            --shadow-lg: 0 18px 36px -8px rgba(79, 70, 229, 0.18);
+        }
+
+        html.dark {
+            --bg-page: #060b19;
+            --bg-card: rgba(15, 23, 42, 0.9);
+            --bg-subtle: #1e293b;
+            --bg-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --border-light: #1e293b;
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-bg: rgba(99, 102, 241, 0.18);
+            --accent: #f472b6;
+            --danger: #fb7185;
+            --danger-bg: rgba(225, 29, 72, 0.18);
+            --danger-border: rgba(244, 63, 94, 0.45);
+            --success: #34d399;
+            --success-bg: rgba(5, 150, 105, 0.18);
+            --warning: #fbbf24;
+            --warning-bg: rgba(217, 119, 6, 0.18);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.10) 0px, transparent 55%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.45;
+            padding-bottom: 64px;
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        /* Header */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .topbar-inner {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #ec4899 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(147, 51, 234, 0.35);
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-title span {
+            background: linear-gradient(90deg, #4f46e5, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        html.dark .brand-title span {
+            background: linear-gradient(90deg, #818cf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .seg-control {
+            display: inline-flex;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            padding: 3px;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .seg-btn.active {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+        }
+
+        .rate-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .rate-box input {
+            width: 50px;
+            border: none;
+            border-bottom: 1.5px dashed var(--primary);
+            background: transparent;
+            color: var(--text-main);
+            font-weight: 800;
+            text-align: center;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 13px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: var(--bg-subtle);
+            box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #047857, #059669);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-dark {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-color: #334155;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+        }
+
+        .btn-dark:hover {
+            background: linear-gradient(135deg, #0f172a, #020617);
+        }
+
+        /* Layout Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .main-grid {
+                grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+                gap: 22px;
+                margin-top: 22px;
+            }
+            .sticky-col {
+                position: sticky;
+                top: 82px;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+            width: 100%;
+            min-width: 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .step-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
+        }
+
+        .pill-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            white-space: nowrap;
+        }
+
+        /* Brand filter pills */
+        .brand-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 13px;
+        }
+
+        .brand-pill {
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .brand-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .brand-pill.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Inputs */
+        .search-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .search-row {
+                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            }
+        }
+
+        .input-field, .select-field {
+            width: 100%;
+            min-width: 0;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-field:focus, .select-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.18);
+        }
+
+        .model-meta {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand-tag {
+            background: linear-gradient(135deg, #0f172a, #334155);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 11px;
+            border-radius: 9px;
+            letter-spacing: 0.05em;
+        }
+
+        html.dark .brand-tag {
+            background: linear-gradient(135deg, #312e81, #4f46e5);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+        }
+
+        .tapa-status {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* Cosmetic Selector */
+        .cosmetic-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 560px) {
+            .cosmetic-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .cosmetic-btn {
+            text-align: left;
+            padding: 11px 13px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 0;
+        }
+
+        .cosmetic-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .cosmetic-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+        }
+
+        .cosmetic-btn strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .cosmetic-btn span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .cosmetic-btn.active span {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* Lock Flags & Parts Checklist Grid */
+        .check-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .check-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .check-card {
+            border: 2px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 15px;
+            padding: 13px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .check-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        .check-card.checked {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            box-shadow: 0 6px 16px rgba(225, 29, 72, 0.14);
+        }
+
+        .check-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .check-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .check-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .check-card.checked .check-icon {
+            background: linear-gradient(135deg, #e11d48, #f43f5e);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(225, 29, 72, 0.35);
+        }
+
+        .check-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .check-card.checked .check-title {
+            color: var(--danger);
+        }
+
+        .check-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .check-box {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 900;
+            transition: all 0.15s ease;
+        }
+
+        .check-card.checked .check-box {
+            background: var(--danger);
+            border-color: var(--danger);
+            transform: scale(1.06);
+        }
+
+        .check-bottom {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .check-cost {
+            font-weight: 800;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .check-card.checked .check-cost {
+            color: var(--danger);
+        }
+
+        .alert-banner {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: var(--danger-bg);
+            border: 1.5px solid var(--danger-border);
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .alert-banner.visible {
+            display: block;
+        }
+
+        /* Hero Offer Box */
+        .hero-offer {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #6d28d9 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 14px 30px -6px rgba(79, 70, 229, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-offer::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.35), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .hero-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #c7d2fe;
+        }
+
+        .grade-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+
+        .hero-price {
+            font-size: 35px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin: 6px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: #e0e7ff;
+        }
+
+        /* Summary Rows */
+        .summary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 0;
+            font-size: 13px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .text-danger { color: var(--danger); font-weight: 800; }
+        .text-success { color: var(--success); font-weight: 800; }
+        .text-primary { color: var(--primary); font-weight: 800; }
+
+        .margin-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 13px;
+            margin: 14px 0;
+        }
+
+        .margin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .range-slider {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .deductions-list {
+            list-style: none;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .deductions-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            color: var(--text-muted);
+        }
+
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .scenario-card {
+            padding: 11px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+        }
+
+        .scenario-card small {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .scenario-card strong {
+            display: block;
+            font-size: 15px;
+            margin-top: 3px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.68);
+            backdrop-filter: blur(5px);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            max-width: 540px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #1e1b4b, #4f46e5);
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: var(--shadow-lg);
+            z-index: 60;
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Descuento extra manual */
+        .extra-grid {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .extra-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            }
+        }
+
+        /* Marca de agua @matos_aventura */
+        .watermark {
+            position: fixed;
+            bottom: 14px;
+            left: 14px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+            opacity: 0.72;
+            pointer-events: none;
+            user-select: none;
+            z-index: 40;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Escenario 3D / Visualizador Interactivo del Teléfono y Piezas Flotantes */
+        .phone-stage {
+            position: relative;
+            margin-top: 14px;
+            padding: 20px 14px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.16), rgba(236, 72, 153, 0.06) 65%, transparent 100%);
+            border: 1.5px dashed rgba(99, 102, 241, 0.32);
+            min-height: 225px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .phone-visual-wrap {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+
+        .phone-visual-wrap.swap-anim {
+            animation: phonePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes phonePopIn {
+            0% { opacity: 0; transform: scale(0.76) rotateY(-28deg) translateY(14px); }
+            60% { opacity: 1; transform: scale(1.04) rotateY(8deg) translateY(-3px); }
+            100% { opacity: 1; transform: scale(1) rotateY(0deg) translateY(0); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+
+        .phone-svg-floating {
+            animation: floatSlow 4.2s ease-in-out infinite;
+            filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.28));
+        }
+
+        .floating-parts-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .float-part-badge {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--danger);
+            color: var(--danger);
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(225, 29, 72, 0.22);
+            backdrop-filter: blur(8px);
+            animation: partOrbit 3.4s ease-in-out infinite, badgePop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+
+        .float-part-badge svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        @keyframes badgePop {
+            0% { opacity: 0; transform: scale(0.4) translateY(12px); }
+            75% { opacity: 1; transform: scale(1.08) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes partOrbit {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-6px) translateX(3px); }
+        }
+
+        .stage-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Tasador de compra y reventa de teléfonos con asistente visual local.">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+    <div class="watermark">Técnico: @matos_aventura</div>
+    <div id="toast" class="toast">Copiado al portapapeles</div>
+
+    <!-- Barra Superior -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title"><span>@matos_aventura</span> · Compra y Reventa</div>
+                    <div class="brand-sub">Cotizador Técnico · Marketplace & Piezas Incell</div>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <a href="https://www.instagram.com/matos_aventura?lqvp=OXdrMjc5YWtvb3Fw" target="_blank" rel="noopener noreferrer" onclick="openInstagram(event)" class="btn" style="text-decoration:none; background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#fff; border:none;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    @matos_aventura
+                </a>
+                <div class="seg-control">
+                    <button id="btn-dop" class="seg-btn active" onclick="setCurrency('DOP')">RD$</button>
+                    <button id="btn-usd" class="seg-btn" onclick="setCurrency('USD')">USD</button>
+                </div>
+
+                <div class="rate-box">
+                    <span>Tasa:</span>
+                    <input type="number" id="exchange-rate" value="60.5" step="0.1" min="1" onchange="updateExchangeRate(this.value)">
+                    <span>RD$</span>
+                </div>
+
+                <button class="btn btn-primary" onclick="openAddModal()">+ Nuevo Modelo</button>
+                <button class="btn" onclick="toggleTheme()" id="theme-btn" title="Cambiar modo claro/oscuro">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <!-- COLUMNA IZQUIERDA -->
+        <div>
+
+            <!-- ASISTENTE VISUAL IA: añadido sin alterar el motor de cálculo original -->
+            <section class="card" id="ai-assistant-card" style="margin-bottom:18px;border:1px solid var(--primary,#6366f1);">
+                <div class="card-header">
+                    <div class="step-title"><span class="step-number">IA</span><div><h2>Asistente visual de teléfonos</h2><p class="text-muted">Analiza fotos localmente y prepara el tasador</p></div></div>
+                    <span id="ai-status" class="badge">IA sin instalar</span>
+                </div>
+                <div style="padding:16px;display:grid;gap:12px;">
+                    <p style="margin:0;color:var(--text-muted);font-size:13px;">La primera instalación descarga el modelo de IA una sola vez. Después de completar la descarga, el análisis puede ejecutarse en el dispositivo sin enviar tus fotos a un servidor.</p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button class="btn btn-primary" type="button" id="ai-install-btn" onclick="installLocalAI()">⬇️ Instalar IA (una vez)</button>
+                        <button class="btn" type="button" id="ai-analyze-btn" onclick="analyzePhoneMedia()" disabled>🔍 Analizar teléfono</button>
+                    </div>
+                    <label for="ai-media" style="font-weight:700;">Fotos o video del teléfono</label>
+                    <input id="ai-media" type="file" accept="image/*,video/*" multiple capture="environment" style="width:100%;">
+                    <div id="ai-preview" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+                    <div id="ai-progress" role="status" aria-live="polite" style="font-size:13px;color:var(--text-muted);">Selecciona una o varias fotos claras: frente, parte trasera y laterales.</div>
+                    <div id="ai-result" style="font-size:13px;line-height:1.5;white-space:pre-wrap;"></div>
+                    <div style="border-top:1px solid var(--border);padding-top:10px;">
+                        <strong style="font-size:13px;">Comprobaciones que debes confirmar manualmente</strong>
+                        <p style="margin:5px 0 0;color:var(--text-muted);font-size:12px;">Carga, batería, señal/SIM, micrófono, altavoz, huella/Face ID, bloqueo de cuenta y deuda. Una imagen no demuestra que estas funciones estén dañadas o bloqueadas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PASO 1: Seleccionar Dispositivo -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="step-title">
+                        <span class="step-badge">1</span>
+                        Seleccionar Modelo Usado
+                    </div>
+                    <span id="models-count" class="pill-badge">0 modelos</span>
+                </div>
+
+                <div id="brand-pills" class="brand-pills"></div>
+
+                <div class="search-row">
+                    <input type="text" id="search-input" class="input-field" placeholder="Buscar modelo (ej. iPhone 13, S23, A15)..." oninput="filterModels()">
+                    <select id="model-select" class="select-field" onchange="selectModel(this.value)"></select>
+                </div>
+
+                <div class="model-meta">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span id="selected-brand" class="brand-tag">APPLE</span>
+                        <div>
+                            <div id="selected-name" style="font-weight:800; font-size:15px;">iPhone 13 (128GB)</div>
+                            <div id="tapa-indicator" class="tapa-status text-success">✓ Con tapa trasera reemplazable</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" onclick="openEditModal()">✏️ Editar Costos</button>
+                        <button class="btn" onclick="resetAll()">↺ Limpiar</button>
+                    </div>
+                </div>
+
+                <!-- Escenario Interactivo del Modelo y Piezas Flotantes -->
+                <div class="phone-stage" id="phone-stage">
+                    <div id="phone-visual-wrap" class="phone-visual-wrap"></div>
+                    <div id="floating-parts-layer" class="floating-parts-layer"></div>
+                    <div class="stage-hint">Vista dinámica del equipo y fallas</div>
+                </div>
+            </section>
+
+            <!-- PASO 2: Estado Estético y Bloqueos de Sistema -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="step-title">
+                        <span class="step-badge">2</span>
+                        Estado Estético y Bloqueos de Cuenta / Deuda
+                    </div>
+                    <span class="pill-badge">Segunda Mano</span>
+                </div>
+
+                <div style="font-size:12px; font-weight:700; margin-bottom:8px; color:var(--text-muted);">
+                    Condición estética / Detalles de uso diario:
+                </div>
+                <div class="cosmetic-grid">
+                    <button type="button" id="cos-clean" class="cosmetic-btn" onclick="setCosmetic('clean', 0)">
+                        <strong>Impecable / Nítido</strong>
+                        <span>0% depreciación estética</span>
+                    </button>
+                    <button type="button" id="cos-normal" class="cosmetic-btn active" onclick="setCosmetic('normal', 10)">
+                        <strong>Con algunos detalles</strong>
+                        <span>-10% uso normal / rayones</span>
+                    </button>
+                    <button type="button" id="cos-rough" class="cosmetic-btn" onclick="setCosmetic('rough', 20)">
+                        <strong>Muy maltratado</strong>
+                        <span>-20% carcasa golpeada</span>
+                    </button>
+                </div>
+
+                <div class="check-grid">
+                    <!-- Casilla Cuenta de Bloqueo -->
+                    <div id="flag-accountLock" class="check-card" onclick="toggleSystemFlag('accountLock')">
+                        <div class="check-top">
+                            <div class="check-info">
+                                <div class="check-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </div>
+                                <div>
+                                    <div class="check-title">Cuenta de Bloqueo</div>
+                                    <div class="check-desc">iCloud, Google FRP, Mi Account o Samsung activa</div>
+                                </div>
+                            </div>
+                            <div class="check-box" id="box-accountLock"></div>
+                        </div>
+                        <div class="check-bottom">
+                            <span>Castigo bypass / piezas:</span>
+                            <span class="check-cost" id="cost-accountLock">-50%</span>
+                        </div>
+                    </div>
+
+                    <!-- Casilla Falta de Pago -->
+                    <div id="flag-paymentDefault" class="check-card" onclick="toggleSystemFlag('paymentDefault')">
+                        <div class="check-top">
+                            <div class="check-info">
+                                <div class="check-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </div>
+                                <div>
+                                    <div class="check-title">Falta de Pago / Deuda</div>
+                                    <div class="check-desc">Financiamiento, PayJoy, Knox Guard o reporte</div>
+                                </div>
+                            </div>
+                            <div class="check-box" id="box-paymentDefault"></div>
+                        </div>
+                        <div class="check-bottom">
+                            <span>Castigo riesgo bloqueo:</span>
+                            <span class="check-cost" id="cost-paymentDefault">-55%</span>
+                        </div>
+                    </div>
+
+                    <!-- Casilla No Lee Chip / Bloqueo de Red -->
+                    <div id="flag-simLock" class="check-card" onclick="toggleSystemFlag('simLock')">
+                        <div class="check-top">
+                            <div class="check-info">
+                                <div class="check-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 14h8v6H8z"/><path d="M12 14v6"/><path d="M8 17h8"/></svg>
+                                </div>
+                                <div>
+                                    <div class="check-title">No Lee Chip / Bloqueo Red</div>
+                                    <div class="check-desc">SIM bloqueada (operadora), sin señal o lector SIM dañado</div>
+                                </div>
+                            </div>
+                            <div class="check-box" id="box-simLock"></div>
+                        </div>
+                        <div class="check-bottom">
+                            <span>Castigo red / SIM:</span>
+                            <span class="check-cost" id="cost-simLock">-30%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="risk-alert" class="alert-banner"></div>
+            </section>
+
+            <!-- PASO 3: Checklist de Piezas Dañadas (Incell / Genéricas) -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="step-title">
+                        <span class="step-badge">3</span>
+                        Piezas Dañadas (Repuestos Incell / Genéricos)
+                    </div>
+                    <span id="parts-counter" class="pill-badge">0 piezas marcadas</span>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+                    Marca cada componente dañado para restar automáticamente el costo de <strong>pieza Incell / genérica</strong> correspondiente a este modelo.
+                </p>
+
+                <div id="parts-grid" class="check-grid"></div>
+
+                <!-- Descuento extra manual -->
+                <div class="extra-grid">
+                    <div>
+                        <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Descuento Extra (<span id="extra-curr-label">RD$</span>)</label>
+                        <input type="number" id="extra-amount" class="input-field" placeholder="0" min="0" oninput="calculate()">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Nota / Falla adicional (placa, señal, etc.)</label>
+                        <input type="text" id="extra-note" class="input-field" placeholder="Ej. Sin señal / No lee SIM" oninput="calculate()">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUMNA DERECHA: Resumen Financiero y Oferta Final -->
+        <div class="sticky-col">
+            <section class="card">
+                <!-- Tarjeta Principal Precio Máximo a Ofertar -->
+                <div class="hero-offer">
+                    <div class="hero-top">
+                        <span class="hero-label">Precio Máximo a Ofertar (Compra)</span>
+                        <span id="grade-badge" class="grade-pill">Grado B · Uso normal</span>
+                    </div>
+                    <div id="final-offer-price" class="hero-price">RD$ 0</div>
+                    <div id="final-offer-secondary" class="hero-sub">≈ US$ 0</div>
+                </div>
+
+                <!-- Control de Ganancia -->
+                <div class="margin-box">
+                    <div class="margin-header">
+                        <span>Tu Ganancia Objetivo: <strong id="margin-label" class="text-primary">20%</strong></span>
+                        <div class="seg-control">
+                            <button id="mtype-pct" class="seg-btn active" onclick="setMarginType('percent')">%</button>
+                            <button id="mtype-fix" class="seg-btn" onclick="setMarginType('fixed')">Fijo</button>
+                        </div>
+                    </div>
+                    <div id="margin-pct-wrap">
+                        <input type="range" id="margin-slider" class="range-slider" min="5" max="50" step="1" value="20" oninput="updateMarginPct(this.value)">
+                    </div>
+                    <div id="margin-fix-wrap" class="hidden">
+                        <input type="number" id="margin-fixed-input" class="input-field" value="2000" min="0" step="100" oninput="calculate()">
+                    </div>
+                </div>
+
+                <!-- Desglose Matemático -->
+                <div>
+                    <div class="summary-row">
+                        <span style="color:var(--text-muted);">Reventa Usado Marketplace:</span>
+                        <strong id="sum-resale">RD$ 0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-danger">Total Descuentos (Piezas/Uso/Bloqueo):</span>
+                        <span id="sum-deductions" class="text-danger">- RD$ 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-success">Ganancia Neta Estimada:</span>
+                        <span id="sum-profit" class="text-success">- RD$ 0</span>
+                    </div>
+                </div>
+
+                <!-- Lista de deducciones aplicadas -->
+                <div id="deductions-box" class="hidden" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-light);">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;">
+                        Detalle de rebajas aplicadas:
+                    </div>
+                    <ul id="deductions-list" class="deductions-list"></ul>
+                </div>
+
+                <!-- Escenarios de Reventa -->
+                <div class="scenarios-grid">
+                    <div class="scenario-card">
+                        <small>Reventa Reparado (Incell)</small>
+                        <strong id="scen-repaired" class="text-primary">RD$ 0</strong>
+                    </div>
+                    <div class="scenario-card">
+                        <small>Vender "Tal Cual" sin reparar</small>
+                        <strong id="scen-asis" style="color:var(--warning);">RD$ 0</strong>
+                    </div>
+                </div>
+
+                <!-- Botones Copiar Cotización -->
+                <div class="action-grid">
+                    <button class="btn btn-success" onclick="copyCustomerOffer()">📋 Copiar Oferta Cliente</button>
+                    <button class="btn btn-dark" onclick="copyWorkshopReport()">🔧 Reporte Taller</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- MODAL: Editar Costos del Modelo Actual -->
+    <div id="edit-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-light);">
+                <strong style="font-size:15px;">Editar Precios y Castigos (<span id="edit-model-title"></span>)</strong>
+                <button class="btn" onclick="closeEditModal()">✕</button>
+            </div>
+
+            <div class="modal-grid">
+                <div class="form-group">
+                    <label>Reventa Usado Marketplace (RD$)</label>
+                    <input type="number" id="edit-resale" class="input-field" step="100">
+                </div>
+                <div class="form-group">
+                    <label>Castigo Cuenta Bloqueo (%)</label>
+                    <input type="number" id="edit-lock-pct" class="input-field" min="0" max="95" step="5">
+                </div>
+                <div class="form-group">
+                    <label>Castigo Falta de Pago (%)</label>
+                    <input type="number" id="edit-debt-pct" class="input-field" min="0" max="95" step="5">
+                </div>
+                <div class="form-group">
+                    <label>Castigo No Lee Chip / Red (%)</label>
+                    <input type="number" id="edit-sim-pct" class="input-field" min="0" max="95" step="5">
+                </div>
+            </div>
+
+            <div style="font-size:12px; font-weight:800; margin-top:14px; color:var(--text-muted);">
+                Costo Repuestos Incell / Genéricos (RD$):
+            </div>
+            <div id="edit-parts-inputs" class="modal-grid"></div>
+
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-top:18px;">
+                <button class="btn" onclick="restoreDefaultModel()">Restaurar Original</button>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn" onclick="closeEditModal()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="saveEditModal()">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Agregar Nuevo Modelo -->
+    <div id="add-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-light);">
+                <strong style="font-size:15px;">Agregar Nuevo Teléfono</strong>
+                <button class="btn" onclick="closeAddModal()">✕</button>
+            </div>
+
+            <form id="add-form" onsubmit="createNewModel(event)">
+                <div class="modal-grid">
+                    <div class="form-group">
+                        <label>Marca *</label>
+                        <select id="new-brand" class="select-field" required>
+                            <option value="Apple">Apple</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Xiaomi">Xiaomi / Redmi / POCO</option>
+                            <option value="Motorola">Motorola</option>
+                            <option value="Google">Google Pixel</option>
+                            <option value="Honor">Honor / Huawei</option>
+                            <option value="Infinix">Infinix / Tecno</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo Específico *</label>
+                        <input type="text" id="new-name" class="input-field" placeholder="Ej. iPhone 16e 128GB" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reventa Usado Marketplace (RD$) *</label>
+                        <input type="number" id="new-resale" class="input-field" placeholder="14000" min="500" step="100" required>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; padding-top:16px;">
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12px; color:var(--text-main);">
+                            <input type="checkbox" id="new-has-back" checked> Tiene tapa trasera reemplazable
+                        </label>
+                    </div>
+                </div>
+
+                <div style="font-size:12px; font-weight:800; margin-top:14px; color:var(--text-muted);">
+                    Costo Piezas Incell / Genéricas (RD$):
+                </div>
+                <div id="new-parts-inputs" class="modal-grid"></div>
+
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
+                    <button type="button" class="btn" onclick="closeAddModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Modelo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de teléfonos usados (Precios calle / Facebook Marketplace RD + Piezas Incell / Genéricas)
+        const DEFAULT_MODELS = [
+            // APPLE
+            { id: 'ip-8', brand: 'Apple', name: 'iPhone 8 (64GB)', resalePrice: 3200, tieneTapaTrasera: true, parts: { pantalla: 850, pinCarga: 450, tapaTrasera: 550, camaraTrasera: 650, camaraDelantera: 450, bateria: 550, microfono: 400, altavoz: 400, biometria: 700 } },
+            { id: 'ip-8p', brand: 'Apple', name: 'iPhone 8 Plus (64GB)', resalePrice: 4000, tieneTapaTrasera: true, parts: { pantalla: 950, pinCarga: 500, tapaTrasera: 600, camaraTrasera: 800, camaraDelantera: 500, bateria: 600, microfono: 450, altavoz: 450, biometria: 750 } },
+            { id: 'ip-x', brand: 'Apple', name: 'iPhone X (64GB)', resalePrice: 5000, tieneTapaTrasera: true, parts: { pantalla: 1150, pinCarga: 550, tapaTrasera: 650, camaraTrasera: 950, camaraDelantera: 650, bateria: 650, microfono: 450, altavoz: 450, biometria: 1200 } },
+            { id: 'ip-xr', brand: 'Apple', name: 'iPhone XR (128GB)', resalePrice: 5800, tieneTapaTrasera: true, parts: { pantalla: 1050, pinCarga: 550, tapaTrasera: 650, camaraTrasera: 850, camaraDelantera: 600, bateria: 650, microfono: 450, altavoz: 450, biometria: 1100 } },
+            { id: 'ip-xs', brand: 'Apple', name: 'iPhone XS (64GB)', resalePrice: 5500, tieneTapaTrasera: true, parts: { pantalla: 1200, pinCarga: 550, tapaTrasera: 650, camaraTrasera: 950, camaraDelantera: 650, bateria: 650, microfono: 450, altavoz: 450, biometria: 1200 } },
+            { id: 'ip-xsm', brand: 'Apple', name: 'iPhone XS Max (256GB)', resalePrice: 6500, tieneTapaTrasera: true, parts: { pantalla: 1450, pinCarga: 600, tapaTrasera: 750, camaraTrasera: 1100, camaraDelantera: 700, bateria: 700, microfono: 500, altavoz: 500, biometria: 1300 } },
+            { id: 'ip-11', brand: 'Apple', name: 'iPhone 11 (128GB)', resalePrice: 7800, tieneTapaTrasera: true, parts: { pantalla: 1100, pinCarga: 600, tapaTrasera: 700, camaraTrasera: 1050, camaraDelantera: 750, bateria: 700, microfono: 500, altavoz: 500, biometria: 1350 } },
+            { id: 'ip-11p', brand: 'Apple', name: 'iPhone 11 Pro (256GB)', resalePrice: 9200, tieneTapaTrasera: true, parts: { pantalla: 1500, pinCarga: 650, tapaTrasera: 800, camaraTrasera: 1350, camaraDelantera: 800, bateria: 750, microfono: 550, altavoz: 500, biometria: 1500 } },
+            { id: 'ip-11pm', brand: 'Apple', name: 'iPhone 11 Pro Max (256GB)', resalePrice: 10500, tieneTapaTrasera: true, parts: { pantalla: 1700, pinCarga: 700, tapaTrasera: 850, camaraTrasera: 1500, camaraDelantera: 850, bateria: 800, microfono: 550, altavoz: 550, biometria: 1600 } },
+            { id: 'ip-12', brand: 'Apple', name: 'iPhone 12 (128GB)', resalePrice: 10200, tieneTapaTrasera: true, parts: { pantalla: 1500, pinCarga: 700, tapaTrasera: 850, camaraTrasera: 1300, camaraDelantera: 850, bateria: 800, microfono: 600, altavoz: 550, biometria: 1600 } },
+            { id: 'ip-12p', brand: 'Apple', name: 'iPhone 12 Pro (128GB)', resalePrice: 12500, tieneTapaTrasera: true, parts: { pantalla: 1650, pinCarga: 750, tapaTrasera: 900, camaraTrasera: 1650, camaraDelantera: 900, bateria: 850, microfono: 600, altavoz: 550, biometria: 1750 } },
+            { id: 'ip-12pm', brand: 'Apple', name: 'iPhone 12 Pro Max (256GB)', resalePrice: 14500, tieneTapaTrasera: true, parts: { pantalla: 2100, pinCarga: 800, tapaTrasera: 1000, camaraTrasera: 1900, camaraDelantera: 950, bateria: 900, microfono: 650, altavoz: 600, biometria: 1900 } },
+            { id: 'ip-13', brand: 'Apple', name: 'iPhone 13 (128GB)', resalePrice: 13500, tieneTapaTrasera: true, parts: { pantalla: 1750, pinCarga: 800, tapaTrasera: 900, camaraTrasera: 1550, camaraDelantera: 950, bateria: 850, microfono: 650, altavoz: 600, biometria: 1850 } },
+            { id: 'ip-13p', brand: 'Apple', name: 'iPhone 13 Pro (128GB)', resalePrice: 16500, tieneTapaTrasera: true, parts: { pantalla: 2500, pinCarga: 850, tapaTrasera: 1050, camaraTrasera: 2100, camaraDelantera: 1050, bateria: 950, microfono: 700, altavoz: 650, biometria: 2100 } },
+            { id: 'ip-13pm', brand: 'Apple', name: 'iPhone 13 Pro Max (256GB)', resalePrice: 19500, tieneTapaTrasera: true, parts: { pantalla: 2900, pinCarga: 900, tapaTrasera: 1150, camaraTrasera: 2400, camaraDelantera: 1150, bateria: 1000, microfono: 700, altavoz: 650, biometria: 2300 } },
+            { id: 'ip-14', brand: 'Apple', name: 'iPhone 14 (128GB)', resalePrice: 17000, tieneTapaTrasera: true, parts: { pantalla: 1900, pinCarga: 850, tapaTrasera: 900, camaraTrasera: 1800, camaraDelantera: 1100, bateria: 950, microfono: 700, altavoz: 650, biometria: 2100 } },
+            { id: 'ip-14p', brand: 'Apple', name: 'iPhone 14 Pro (128GB)', resalePrice: 21000, tieneTapaTrasera: true, parts: { pantalla: 3400, pinCarga: 950, tapaTrasera: 1150, camaraTrasera: 2500, camaraDelantera: 1250, bateria: 1050, microfono: 750, altavoz: 700, biometria: 2400 } },
+            { id: 'ip-14pm', brand: 'Apple', name: 'iPhone 14 Pro Max (256GB)', resalePrice: 24500, tieneTapaTrasera: true, parts: { pantalla: 3900, pinCarga: 1000, tapaTrasera: 1250, camaraTrasera: 2800, camaraDelantera: 1350, bateria: 1100, microfono: 800, altavoz: 750, biometria: 2600 } },
+            { id: 'ip-15', brand: 'Apple', name: 'iPhone 15 (128GB)', resalePrice: 22500, tieneTapaTrasera: true, parts: { pantalla: 2600, pinCarga: 1000, tapaTrasera: 1050, camaraTrasera: 2100, camaraDelantera: 1250, bateria: 1050, microfono: 750, altavoz: 700, biometria: 2400 } },
+            { id: 'ip-15p', brand: 'Apple', name: 'iPhone 15 Pro (128GB)', resalePrice: 27000, tieneTapaTrasera: true, parts: { pantalla: 4100, pinCarga: 1100, tapaTrasera: 1250, camaraTrasera: 2900, camaraDelantera: 1400, bateria: 1150, microfono: 850, altavoz: 800, biometria: 2800 } },
+            { id: 'ip-15pm', brand: 'Apple', name: 'iPhone 15 Pro Max (256GB)', resalePrice: 31500, tieneTapaTrasera: true, parts: { pantalla: 4800, pinCarga: 1150, tapaTrasera: 1350, camaraTrasera: 3200, camaraDelantera: 1500, bateria: 1250, microfono: 900, altavoz: 850, biometria: 3000 } },
+            { id: 'ip-16', brand: 'Apple', name: 'iPhone 16 (128GB)', resalePrice: 28000, tieneTapaTrasera: true, parts: { pantalla: 3300, pinCarga: 1150, tapaTrasera: 1200, camaraTrasera: 2500, camaraDelantera: 1400, bateria: 1150, microfono: 850, altavoz: 800, biometria: 2700 } },
+            { id: 'ip-16p', brand: 'Apple', name: 'iPhone 16 Pro (128GB)', resalePrice: 33500, tieneTapaTrasera: true, parts: { pantalla: 4900, pinCarga: 1250, tapaTrasera: 1350, camaraTrasera: 3300, camaraDelantera: 1550, bateria: 1250, microfono: 950, altavoz: 900, biometria: 3100 } },
+            { id: 'ip-16pm', brand: 'Apple', name: 'iPhone 16 Pro Max (256GB)', resalePrice: 38000, tieneTapaTrasera: true, parts: { pantalla: 5600, pinCarga: 1350, tapaTrasera: 1500, camaraTrasera: 3700, camaraDelantera: 1700, bateria: 1350, microfono: 1000, altavoz: 950, biometria: 3400 } },
+
+            // SAMSUNG (Modelos Antiguos + Actuales)
+            { id: 'sam-j4', brand: 'Samsung', name: 'Galaxy J4 / J4+ / J6 / J6+ (32GB)', resalePrice: 1300, tieneTapaTrasera: false, parts: { pantalla: 600, pinCarga: 350, tapaTrasera: 0, camaraTrasera: 350, camaraDelantera: 300, bateria: 350, microfono: 300, altavoz: 300, biometria: 350 } },
+            { id: 'sam-j7', brand: 'Samsung', name: 'Galaxy J7 Prime / J7 Pro / J8 (32GB)', resalePrice: 1600, tieneTapaTrasera: false, parts: { pantalla: 650, pinCarga: 350, tapaTrasera: 0, camaraTrasera: 400, camaraDelantera: 300, bateria: 350, microfono: 300, altavoz: 300, biometria: 350 } },
+            { id: 'sam-a10', brand: 'Samsung', name: 'Galaxy A10 / A10s / A11 (32GB)', resalePrice: 1800, tieneTapaTrasera: false, parts: { pantalla: 650, pinCarga: 350, tapaTrasera: 0, camaraTrasera: 400, camaraDelantera: 300, bateria: 400, microfono: 300, altavoz: 300, biometria: 350 } },
+            { id: 'sam-a20', brand: 'Samsung', name: 'Galaxy A20 / A20s / A21s (32GB)', resalePrice: 2200, tieneTapaTrasera: false, parts: { pantalla: 750, pinCarga: 400, tapaTrasera: 0, camaraTrasera: 450, camaraDelantera: 350, bateria: 400, microfono: 350, altavoz: 350, biometria: 400 } },
+            { id: 'sam-a30', brand: 'Samsung', name: 'Galaxy A30 / A30s / A31 (64GB)', resalePrice: 2600, tieneTapaTrasera: false, parts: { pantalla: 850, pinCarga: 400, tapaTrasera: 0, camaraTrasera: 500, camaraDelantera: 350, bateria: 450, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'sam-a50', brand: 'Samsung', name: 'Galaxy A50 / A51 (64GB/128GB)', resalePrice: 3200, tieneTapaTrasera: false, parts: { pantalla: 950, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 550, camaraDelantera: 400, bateria: 450, microfono: 350, altavoz: 350, biometria: 500 } },
+            { id: 'sam-a70', brand: 'Samsung', name: 'Galaxy A70 / A80 (128GB)', resalePrice: 3700, tieneTapaTrasera: true, parts: { pantalla: 1100, pinCarga: 450, tapaTrasera: 400, camaraTrasera: 600, camaraDelantera: 450, bateria: 500, microfono: 400, altavoz: 400, biometria: 550 } },
+            { id: 'sam-s7e', brand: 'Samsung', name: 'Galaxy S7 / S7 Edge (32GB)', resalePrice: 2000, tieneTapaTrasera: true, parts: { pantalla: 1100, pinCarga: 400, tapaTrasera: 350, camaraTrasera: 450, camaraDelantera: 350, bateria: 400, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'sam-s8', brand: 'Samsung', name: 'Galaxy S8 / S8+ (64GB)', resalePrice: 2800, tieneTapaTrasera: true, parts: { pantalla: 1300, pinCarga: 450, tapaTrasera: 400, camaraTrasera: 500, camaraDelantera: 400, bateria: 450, microfono: 350, altavoz: 350, biometria: 500 } },
+            { id: 'sam-n8', brand: 'Samsung', name: 'Galaxy Note 8 (64GB)', resalePrice: 3300, tieneTapaTrasera: true, parts: { pantalla: 1450, pinCarga: 450, tapaTrasera: 400, camaraTrasera: 550, camaraDelantera: 400, bateria: 450, microfono: 350, altavoz: 350, biometria: 550 } },
+            { id: 'sam-s9', brand: 'Samsung', name: 'Galaxy S9 / S9+ (64GB)', resalePrice: 3400, tieneTapaTrasera: true, parts: { pantalla: 1400, pinCarga: 450, tapaTrasera: 450, camaraTrasera: 550, camaraDelantera: 400, bateria: 450, microfono: 350, altavoz: 350, biometria: 550 } },
+            { id: 'sam-n9', brand: 'Samsung', name: 'Galaxy Note 9 (128GB)', resalePrice: 4200, tieneTapaTrasera: true, parts: { pantalla: 1650, pinCarga: 500, tapaTrasera: 450, camaraTrasera: 650, camaraDelantera: 450, bateria: 500, microfono: 400, altavoz: 400, biometria: 650 } },
+            { id: 'sam-s10e', brand: 'Samsung', name: 'Galaxy S10e (128GB)', resalePrice: 3800, tieneTapaTrasera: true, parts: { pantalla: 1500, pinCarga: 450, tapaTrasera: 450, camaraTrasera: 600, camaraDelantera: 450, bateria: 500, microfono: 400, altavoz: 400, biometria: 650 } },
+            { id: 'sam-s10', brand: 'Samsung', name: 'Galaxy S10 / S10+ (128GB)', resalePrice: 4500, tieneTapaTrasera: true, parts: { pantalla: 1650, pinCarga: 500, tapaTrasera: 500, camaraTrasera: 700, camaraDelantera: 500, bateria: 550, microfono: 400, altavoz: 400, biometria: 700 } },
+            { id: 'sam-n10', brand: 'Samsung', name: 'Galaxy Note 10 / Note 10+ (256GB)', resalePrice: 5500, tieneTapaTrasera: true, parts: { pantalla: 2100, pinCarga: 550, tapaTrasera: 550, camaraTrasera: 850, camaraDelantera: 550, bateria: 600, microfono: 450, altavoz: 450, biometria: 800 } },
+            { id: 'sam-s20', brand: 'Samsung', name: 'Galaxy S20 / S20+ (128GB)', resalePrice: 5400, tieneTapaTrasera: true, parts: { pantalla: 1850, pinCarga: 550, tapaTrasera: 500, camaraTrasera: 800, camaraDelantera: 550, bateria: 600, microfono: 450, altavoz: 450, biometria: 750 } },
+            { id: 'sam-s20fe', brand: 'Samsung', name: 'Galaxy S20 FE (128GB)', resalePrice: 5800, tieneTapaTrasera: true, parts: { pantalla: 1450, pinCarga: 550, tapaTrasera: 500, camaraTrasera: 850, camaraDelantera: 550, bateria: 600, microfono: 450, altavoz: 450, biometria: 750 } },
+            { id: 'sam-s20u', brand: 'Samsung', name: 'Galaxy S20 Ultra (128GB)', resalePrice: 7200, tieneTapaTrasera: true, parts: { pantalla: 2600, pinCarga: 650, tapaTrasera: 600, camaraTrasera: 1200, camaraDelantera: 650, bateria: 700, microfono: 500, altavoz: 500, biometria: 950 } },
+            { id: 'sam-n20u', brand: 'Samsung', name: 'Galaxy Note 20 / Note 20 Ultra (256GB)', resalePrice: 8800, tieneTapaTrasera: true, parts: { pantalla: 2900, pinCarga: 650, tapaTrasera: 600, camaraTrasera: 1300, camaraDelantera: 650, bateria: 700, microfono: 500, altavoz: 500, biometria: 1000 } },
+            { id: 'sam-s21', brand: 'Samsung', name: 'Galaxy S21 / S21+ (128GB)', resalePrice: 7800, tieneTapaTrasera: true, parts: { pantalla: 2100, pinCarga: 600, tapaTrasera: 550, camaraTrasera: 1100, camaraDelantera: 600, bateria: 650, microfono: 500, altavoz: 450, biometria: 900 } },
+            { id: 'sam-s21fe', brand: 'Samsung', name: 'Galaxy S21 FE (128GB)', resalePrice: 7200, tieneTapaTrasera: true, parts: { pantalla: 1750, pinCarga: 600, tapaTrasera: 550, camaraTrasera: 950, camaraDelantera: 600, bateria: 650, microfono: 450, altavoz: 450, biometria: 850 } },
+            { id: 'sam-s21u', brand: 'Samsung', name: 'Galaxy S21 Ultra (256GB)', resalePrice: 10500, tieneTapaTrasera: true, parts: { pantalla: 3200, pinCarga: 700, tapaTrasera: 650, camaraTrasera: 1500, camaraDelantera: 700, bateria: 750, microfono: 550, altavoz: 500, biometria: 1100 } },
+            { id: 'sam-s22', brand: 'Samsung', name: 'Galaxy S22 (128GB)', resalePrice: 9500, tieneTapaTrasera: true, parts: { pantalla: 2300, pinCarga: 650, tapaTrasera: 600, camaraTrasera: 1200, camaraDelantera: 650, bateria: 650, microfono: 500, altavoz: 500, biometria: 950 } },
+            { id: 'sam-s22p', brand: 'Samsung', name: 'Galaxy S22+ (256GB)', resalePrice: 11200, tieneTapaTrasera: true, parts: { pantalla: 2650, pinCarga: 700, tapaTrasera: 650, camaraTrasera: 1350, camaraDelantera: 700, bateria: 700, microfono: 500, altavoz: 500, biometria: 1050 } },
+            { id: 'sam-s22u', brand: 'Samsung', name: 'Galaxy S22 Ultra (256GB)', resalePrice: 14500, tieneTapaTrasera: true, parts: { pantalla: 3800, pinCarga: 750, tapaTrasera: 750, camaraTrasera: 1750, camaraDelantera: 750, bateria: 800, microfono: 550, altavoz: 550, biometria: 1200 } },
+            { id: 'sam-s23', brand: 'Samsung', name: 'Galaxy S23 (128GB)', resalePrice: 13500, tieneTapaTrasera: true, parts: { pantalla: 2700, pinCarga: 750, tapaTrasera: 650, camaraTrasera: 1400, camaraDelantera: 700, bateria: 750, microfono: 550, altavoz: 500, biometria: 1100 } },
+            { id: 'sam-s23p', brand: 'Samsung', name: 'Galaxy S23+ (256GB)', resalePrice: 15500, tieneTapaTrasera: true, parts: { pantalla: 3100, pinCarga: 800, tapaTrasera: 700, camaraTrasera: 1550, camaraDelantera: 750, bateria: 800, microfono: 550, altavoz: 550, biometria: 1200 } },
+            { id: 'sam-s23fe', brand: 'Samsung', name: 'Galaxy S23 FE (128GB)', resalePrice: 10200, tieneTapaTrasera: true, parts: { pantalla: 1950, pinCarga: 650, tapaTrasera: 600, camaraTrasera: 1150, camaraDelantera: 650, bateria: 700, microfono: 500, altavoz: 500, biometria: 950 } },
+            { id: 'sam-s23u', brand: 'Samsung', name: 'Galaxy S23 Ultra (256GB)', resalePrice: 19500, tieneTapaTrasera: true, parts: { pantalla: 4400, pinCarga: 850, tapaTrasera: 850, camaraTrasera: 2100, camaraDelantera: 850, bateria: 850, microfono: 600, altavoz: 600, biometria: 1350 } },
+            { id: 'sam-s24', brand: 'Samsung', name: 'Galaxy S24 (128GB)', resalePrice: 17500, tieneTapaTrasera: true, parts: { pantalla: 3200, pinCarga: 850, tapaTrasera: 700, camaraTrasera: 1650, camaraDelantera: 750, bateria: 800, microfono: 600, altavoz: 550, biometria: 1200 } },
+            { id: 'sam-s24p', brand: 'Samsung', name: 'Galaxy S24+ (256GB)', resalePrice: 20500, tieneTapaTrasera: true, parts: { pantalla: 3700, pinCarga: 900, tapaTrasera: 750, camaraTrasera: 1850, camaraDelantera: 800, bateria: 850, microfono: 600, altavoz: 600, biometria: 1300 } },
+            { id: 'sam-s24fe', brand: 'Samsung', name: 'Galaxy S24 FE (128GB)', resalePrice: 14200, tieneTapaTrasera: true, parts: { pantalla: 2400, pinCarga: 750, tapaTrasera: 650, camaraTrasera: 1350, camaraDelantera: 700, bateria: 750, microfono: 550, altavoz: 550, biometria: 1100 } },
+            { id: 'sam-s24u', brand: 'Samsung', name: 'Galaxy S24 Ultra (256GB)', resalePrice: 26500, tieneTapaTrasera: true, parts: { pantalla: 5400, pinCarga: 950, tapaTrasera: 950, camaraTrasera: 2600, camaraDelantera: 950, bateria: 1000, microfono: 700, altavoz: 650, biometria: 1600 } },
+            { id: 'sam-s25', brand: 'Samsung', name: 'Galaxy S25 (128GB)', resalePrice: 22500, tieneTapaTrasera: true, parts: { pantalla: 3900, pinCarga: 950, tapaTrasera: 800, camaraTrasera: 1950, camaraDelantera: 850, bateria: 900, microfono: 650, altavoz: 600, biometria: 1350 } },
+            { id: 'sam-s25p', brand: 'Samsung', name: 'Galaxy S25+ (256GB)', resalePrice: 26000, tieneTapaTrasera: true, parts: { pantalla: 4400, pinCarga: 1000, tapaTrasera: 850, camaraTrasera: 2200, camaraDelantera: 900, bateria: 950, microfono: 650, altavoz: 650, biometria: 1450 } },
+            { id: 'sam-s25u', brand: 'Samsung', name: 'Galaxy S25 Ultra (256GB)', resalePrice: 33000, tieneTapaTrasera: true, parts: { pantalla: 6200, pinCarga: 1100, tapaTrasera: 1050, camaraTrasera: 2900, camaraDelantera: 1050, bateria: 1100, microfono: 750, altavoz: 700, biometria: 1750 } },
+            { id: 'sam-zfold4', brand: 'Samsung', name: 'Galaxy Z Fold 4 (256GB)', resalePrice: 15000, tieneTapaTrasera: true, parts: { pantalla: 6800, pinCarga: 950, tapaTrasera: 850, camaraTrasera: 1650, camaraDelantera: 800, bateria: 950, microfono: 650, altavoz: 650, biometria: 1150 } },
+            { id: 'sam-zfold5', brand: 'Samsung', name: 'Galaxy Z Fold 5 (256GB)', resalePrice: 20500, tieneTapaTrasera: true, parts: { pantalla: 7900, pinCarga: 1050, tapaTrasera: 950, camaraTrasera: 1900, camaraDelantera: 850, bateria: 1050, microfono: 700, altavoz: 700, biometria: 1250 } },
+            { id: 'sam-zfold6', brand: 'Samsung', name: 'Galaxy Z Fold 6 (256GB)', resalePrice: 28000, tieneTapaTrasera: true, parts: { pantalla: 9200, pinCarga: 1150, tapaTrasera: 1050, camaraTrasera: 2200, camaraDelantera: 950, bateria: 1150, microfono: 750, altavoz: 750, biometria: 1400 } },
+            { id: 'sam-zflip3', brand: 'Samsung', name: 'Galaxy Z Flip 3 (128GB)', resalePrice: 6200, tieneTapaTrasera: true, parts: { pantalla: 3200, pinCarga: 700, tapaTrasera: 650, camaraTrasera: 950, camaraDelantera: 600, bateria: 750, microfono: 550, altavoz: 500, biometria: 800 } },
+            { id: 'sam-zflip4', brand: 'Samsung', name: 'Galaxy Z Flip 4 (128GB)', resalePrice: 8500, tieneTapaTrasera: true, parts: { pantalla: 3900, pinCarga: 800, tapaTrasera: 750, camaraTrasera: 1100, camaraDelantera: 700, bateria: 850, microfono: 600, altavoz: 550, biometria: 900 } },
+            { id: 'sam-zflip5', brand: 'Samsung', name: 'Galaxy Z Flip 5 (256GB)', resalePrice: 12000, tieneTapaTrasera: true, parts: { pantalla: 4600, pinCarga: 850, tapaTrasera: 850, camaraTrasera: 1350, camaraDelantera: 750, bateria: 900, microfono: 650, altavoz: 600, biometria: 950 } },
+            { id: 'sam-zflip6', brand: 'Samsung', name: 'Galaxy Z Flip 6 (256GB)', resalePrice: 16500, tieneTapaTrasera: true, parts: { pantalla: 5400, pinCarga: 950, tapaTrasera: 950, camaraTrasera: 1550, camaraDelantera: 800, bateria: 950, microfono: 650, altavoz: 650, biometria: 1050 } },
+            { id: 'sam-a04', brand: 'Samsung', name: 'Galaxy A04 / A04e / A05 (64GB)', resalePrice: 2400, tieneTapaTrasera: false, parts: { pantalla: 750, pinCarga: 400, tapaTrasera: 0, camaraTrasera: 450, camaraDelantera: 350, bateria: 450, microfono: 350, altavoz: 350, biometria: 400 } },
+            { id: 'sam-a12', brand: 'Samsung', name: 'Galaxy A12 / A13 (64GB)', resalePrice: 2800, tieneTapaTrasera: false, parts: { pantalla: 800, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 500, camaraDelantera: 400, bateria: 450, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'sam-a14', brand: 'Samsung', name: 'Galaxy A14 / A15 / A16 (128GB)', resalePrice: 3400, tieneTapaTrasera: false, parts: { pantalla: 900, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 550, camaraDelantera: 400, bateria: 500, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'sam-a23', brand: 'Samsung', name: 'Galaxy A22 / A23 (128GB)', resalePrice: 3900, tieneTapaTrasera: false, parts: { pantalla: 950, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 600, camaraDelantera: 400, bateria: 500, microfono: 350, altavoz: 350, biometria: 500 } },
+            { id: 'sam-a24', brand: 'Samsung', name: 'Galaxy A24 / A25 (128GB)', resalePrice: 5200, tieneTapaTrasera: true, parts: { pantalla: 1100, pinCarga: 500, tapaTrasera: 500, camaraTrasera: 700, camaraDelantera: 450, bateria: 550, microfono: 400, altavoz: 400, biometria: 550 } },
+            { id: 'sam-a32', brand: 'Samsung', name: 'Galaxy A32 / A33 (128GB)', resalePrice: 4600, tieneTapaTrasera: false, parts: { pantalla: 1050, pinCarga: 500, tapaTrasera: 0, camaraTrasera: 650, camaraDelantera: 450, bateria: 550, microfono: 400, altavoz: 400, biometria: 550 } },
+            { id: 'sam-a34', brand: 'Samsung', name: 'Galaxy A34 / A35 (128GB)', resalePrice: 6200, tieneTapaTrasera: true, parts: { pantalla: 1150, pinCarga: 500, tapaTrasera: 500, camaraTrasera: 750, camaraDelantera: 500, bateria: 550, microfono: 400, altavoz: 400, biometria: 600 } },
+            { id: 'sam-a52', brand: 'Samsung', name: 'Galaxy A52 / A52s / A53 (128GB)', resalePrice: 5800, tieneTapaTrasera: true, parts: { pantalla: 1200, pinCarga: 500, tapaTrasera: 500, camaraTrasera: 800, camaraDelantera: 500, bateria: 600, microfono: 400, altavoz: 400, biometria: 650 } },
+            { id: 'sam-a54', brand: 'Samsung', name: 'Galaxy A54 / A55 (256GB)', resalePrice: 8200, tieneTapaTrasera: true, parts: { pantalla: 1300, pinCarga: 550, tapaTrasera: 550, camaraTrasera: 900, camaraDelantera: 550, bateria: 650, microfono: 450, altavoz: 450, biometria: 700 } },
+            { id: 'sam-a71', brand: 'Samsung', name: 'Galaxy A71 / A72 / A73 (128GB)', resalePrice: 6500, tieneTapaTrasera: true, parts: { pantalla: 1350, pinCarga: 550, tapaTrasera: 550, camaraTrasera: 850, camaraDelantera: 500, bateria: 650, microfono: 450, altavoz: 450, biometria: 700 } },
+
+            // XIAOMI / REDMI / POCO
+            { id: 'xio-rn12', brand: 'Xiaomi', name: 'Redmi Note 11 / 12 / 13 (128GB)', resalePrice: 3600, tieneTapaTrasera: false, parts: { pantalla: 850, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 550, camaraDelantera: 400, bateria: 500, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'xio-rn13p', brand: 'Xiaomi', name: 'Redmi Note 13 Pro 5G (256GB)', resalePrice: 6800, tieneTapaTrasera: true, parts: { pantalla: 1200, pinCarga: 500, tapaTrasera: 500, camaraTrasera: 850, camaraDelantera: 500, bateria: 600, microfono: 400, altavoz: 400, biometria: 650 } },
+            { id: 'xio-pocox6', brand: 'Xiaomi', name: 'POCO X5 Pro / X6 Pro (256GB)', resalePrice: 7800, tieneTapaTrasera: false, parts: { pantalla: 1250, pinCarga: 550, tapaTrasera: 0, camaraTrasera: 850, camaraDelantera: 500, bateria: 650, microfono: 450, altavoz: 450, biometria: 650 } },
+
+            // MOTOROLA
+            { id: 'mot-g54', brand: 'Motorola', name: 'Moto G54 / G84 (256GB)', resalePrice: 3900, tieneTapaTrasera: false, parts: { pantalla: 950, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 600, camaraDelantera: 400, bateria: 550, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'mot-edge40', brand: 'Motorola', name: 'Motorola Edge 40 / Razr 40', resalePrice: 8200, tieneTapaTrasera: true, parts: { pantalla: 1850, pinCarga: 600, tapaTrasera: 550, camaraTrasera: 950, camaraDelantera: 550, bateria: 650, microfono: 450, altavoz: 450, biometria: 700 } },
+
+            // GOOGLE PIXEL
+            { id: 'pix-6p', brand: 'Google', name: 'Google Pixel 6 / 6 Pro (128GB)', resalePrice: 6800, tieneTapaTrasera: true, parts: { pantalla: 2100, pinCarga: 650, tapaTrasera: 700, camaraTrasera: 1200, camaraDelantera: 600, bateria: 650, microfono: 500, altavoz: 500, biometria: 900 } },
+            { id: 'pix-7p', brand: 'Google', name: 'Google Pixel 7 / 7 Pro (128GB)', resalePrice: 9800, tieneTapaTrasera: true, parts: { pantalla: 2600, pinCarga: 750, tapaTrasera: 750, camaraTrasera: 1400, camaraDelantera: 700, bateria: 750, microfono: 550, altavoz: 550, biometria: 1050 } },
+            { id: 'pix-8p', brand: 'Google', name: 'Google Pixel 8 / 8 Pro (256GB)', resalePrice: 14500, tieneTapaTrasera: true, parts: { pantalla: 3300, pinCarga: 850, tapaTrasera: 900, camaraTrasera: 1750, camaraDelantera: 800, bateria: 850, microfono: 600, altavoz: 600, biometria: 1250 } },
+
+            // HONOR
+            { id: 'hon-x8b', brand: 'Honor', name: 'Honor X8b / Magic 6 Lite (256GB)', resalePrice: 5200, tieneTapaTrasera: false, parts: { pantalla: 1150, pinCarga: 500, tapaTrasera: 0, camaraTrasera: 700, camaraDelantera: 500, bateria: 550, microfono: 400, altavoz: 400, biometria: 550 } },
+            { id: 'hon-90', brand: 'Honor', name: 'Honor 90 / Honor 200 (256GB)', resalePrice: 6500, tieneTapaTrasera: true, parts: { pantalla: 1700, pinCarga: 600, tapaTrasera: 600, camaraTrasera: 950, camaraDelantera: 600, bateria: 650, microfono: 450, altavoz: 450, biometria: 750 } },
+
+            // INFINIX / TECNO
+            { id: 'inf-note30', brand: 'Infinix', name: 'Infinix Note 30 / Note 40 Pro', resalePrice: 3200, tieneTapaTrasera: false, parts: { pantalla: 950, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 550, camaraDelantera: 400, bateria: 500, microfono: 350, altavoz: 350, biometria: 450 } },
+            { id: 'tec-camon20', brand: 'Infinix', name: 'Tecno Camon 20 Pro / 30 Pro', resalePrice: 3800, tieneTapaTrasera: false, parts: { pantalla: 1050, pinCarga: 450, tapaTrasera: 0, camaraTrasera: 600, camaraDelantera: 400, bateria: 500, microfono: 350, altavoz: 350, biometria: 500 } }
+        ];
+
+        const PARTS_LIST = [
+            { key: 'pantalla', label: 'Pantalla (Incell)', desc: 'Rota, manchas, líneas o táctil fallando', svg: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>' },
+            { key: 'pinCarga', label: 'Pin de Carga', desc: 'Falso contacto o no carga (Flex genérico)', svg: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>' },
+            { key: 'tapaTrasera', label: 'Tapa Trasera', desc: 'Cristal trasero estrellado o despegado', conditionalBack: true, svg: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>' },
+            { key: 'camaraTrasera', label: 'Cámara Trasera', desc: 'Lente roto, manchas o no enfoca', svg: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>' },
+            { key: 'camaraDelantera', label: 'Cámara Delantera', desc: 'Selfie borrosa o sin imagen', svg: '<circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>' },
+            { key: 'bateria', label: 'Batería Genérica', desc: 'Condición < 80% o batería inflada', svg: '<rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="10" x2="6" y2="14"/>' },
+            { key: 'microfono', label: 'Micrófono', desc: 'No se escucha en llamadas o notas', svg: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>' },
+            { key: 'altavoz', label: 'Altavoz / Auricular', desc: 'Sonido bajo o distorsionado', svg: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>' },
+            { key: 'biometria', label: 'Face ID / Huella', desc: 'Sensor biométrico sin funcionar', svg: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 12a10 10 0 0 1 18-6"/>' }
+        ];
+
+        let state = {
+            models: [],
+            selectedBrand: 'Todos',
+            selectedModelId: 'ip-13',
+            checkedParts: {},
+            systemFlags: { accountLock: false, paymentDefault: false, simLock: false },
+            lockPenaltyPct: 50,
+            debtPenaltyPct: 55,
+            simPenaltyPct: 30,
+            cosmeticType: 'normal',
+            cosmeticPct: 10,
+            currency: 'DOP',
+            exchangeRate: 60.5,
+            marginType: 'percent',
+            marginPct: 20
+        };
+
+        function initApp() {
+            loadStorage();
+            renderBrandPills();
+            filterModels();
+            selectModel(state.selectedModelId);
+        }
+
+        function loadStorage() {
+            try {
+                const custom = JSON.parse(localStorage.getItem('tasador_v4_custom') || '[]');
+                const edits = JSON.parse(localStorage.getItem('tasador_v4_edits') || '{}');
+                const rate = parseFloat(localStorage.getItem('tasador_v4_rate'));
+                const penalties = JSON.parse(localStorage.getItem('tasador_v4_penalties') || '{}');
+
+                if (!isNaN(rate) && rate > 0) {
+                    state.exchangeRate = rate;
+                    document.getElementById('exchange-rate').value = rate;
+                }
+                if (penalties.lock !== undefined) state.lockPenaltyPct = penalties.lock;
+                if (penalties.debt !== undefined) state.debtPenaltyPct = penalties.debt;
+                if (penalties.sim !== undefined) state.simPenaltyPct = penalties.sim;
+
+                const base = DEFAULT_MODELS.map(m => {
+                    if (edits[m.id]) {
+                        return { ...m, ...edits[m.id], parts: { ...m.parts, ...(edits[m.id].parts || {}) } };
+                    }
+                    return JSON.parse(JSON.stringify(m));
+                });
+
+                state.models = [...base, ...custom];
+            } catch (err) {
+                state.models = JSON.parse(JSON.stringify(DEFAULT_MODELS));
+            }
+        }
+
+        function getCurrentModel() {
+            return state.models.find(m => m.id === state.selectedModelId) || state.models[0];
+        }
+
+        function formatMoney(dop) {
+            if (state.currency === 'USD') {
+                return 'US$ ' + Math.round(dop / state.exchangeRate).toLocaleString('en-US');
+            }
+            return 'RD$ ' + Math.round(dop).toLocaleString('es-DO');
+        }
+
+        function formatSecondary(dop) {
+            if (state.currency === 'USD') {
+                return '≈ RD$ ' + Math.round(dop).toLocaleString('es-DO');
+            }
+            return '≈ US$ ' + Math.round(dop / state.exchangeRate).toLocaleString('en-US');
+        }
+
+        function setCurrency(curr) {
+            state.currency = curr;
+            document.getElementById('btn-dop').classList.toggle('active', curr === 'DOP');
+            document.getElementById('btn-usd').classList.toggle('active', curr === 'USD');
+            document.getElementById('extra-curr-label').textContent = curr === 'DOP' ? 'RD$' : 'US$';
+            renderPartsGrid();
+            calculate();
+        }
+
+        function updateExchangeRate(val) {
+            const num = parseFloat(val);
+            if (!isNaN(num) && num > 0) {
+                state.exchangeRate = num;
+                localStorage.setItem('tasador_v4_rate', num);
+                renderPartsGrid();
+                calculate();
+            }
+        }
+
+        function renderBrandPills() {
+            const brands = ['Todos', 'Apple', 'Samsung', 'Xiaomi', 'Motorola', 'Google', 'Honor', 'Infinix'];
+            const container = document.getElementById('brand-pills');
+            container.innerHTML = brands.map(b =>
+                `<button type="button" class="brand-pill ${state.selectedBrand === b ? 'active' : ''}" onclick="setBrand('${b}')">${b}</button>`
+            ).join('');
+        }
+
+        function setBrand(brand) {
+            state.selectedBrand = brand;
+            renderBrandPills();
+            filterModels();
+        }
+
+        function filterModels() {
+            const q = document.getElementById('search-input').value.toLowerCase().trim();
+            const select = document.getElementById('model-select');
+
+            const filtered = state.models.filter(m => {
+                const okBrand = state.selectedBrand === 'Todos' || m.brand === state.selectedBrand;
+                const okText = m.name.toLowerCase().includes(q) || m.brand.toLowerCase().includes(q);
+                return okBrand && okText;
+            });
+
+            document.getElementById('models-count').textContent = `${filtered.length} modelos`;
+
+            if (filtered.length === 0) {
+                select.innerHTML = '<option value="">Sin resultados</option>';
+                return;
+            }
+
+            const groups = {};
+            filtered.forEach(m => {
+                if (!groups[m.brand]) groups[m.brand] = [];
+                groups[m.brand].push(m);
+            });
+
+            let html = '';
+            Object.keys(groups).forEach(brand => {
+                html += `<optgroup label="${brand.toUpperCase()}">`;
+                groups[brand].forEach(m => {
+                    const sel = m.id === state.selectedModelId ? 'selected' : '';
+                    html += `<option value="${m.id}" ${sel}>${m.name} — Reventa: RD$ ${m.resalePrice.toLocaleString('es-DO')}</option>`;
+                });
+                html += '</optgroup>';
+            });
+            select.innerHTML = html;
+
+            if (!filtered.some(m => m.id === state.selectedModelId)) {
+                selectModel(filtered[0].id);
+            }
+        }
+
+        function selectModel(id) {
+            if (!id) return;
+            state.selectedModelId = id;
+            const model = getCurrentModel();
+            if (!model) return;
+
+            if (!model.tieneTapaTrasera && state.checkedParts.tapaTrasera) {
+                delete state.checkedParts.tapaTrasera;
+            }
+
+            document.getElementById('selected-brand').textContent = model.brand.toUpperCase();
+            document.getElementById('selected-name').textContent = model.name;
+
+            const tapaEl = document.getElementById('tapa-indicator');
+            if (model.tieneTapaTrasera) {
+                tapaEl.className = 'tapa-status text-success';
+                tapaEl.textContent = '✓ Con tapa trasera reemplazable';
+            } else {
+                tapaEl.className = 'tapa-status';
+                tapaEl.style.color = 'var(--text-muted)';
+                tapaEl.textContent = '• Chasis unibody (sin tapa trasera independiente)';
+            }
+
+            renderPhoneVisual(model, true);
+            renderFloatingParts();
+            renderPartsGrid();
+            calculate();
+        }
+
+        function getPhoneVisualConfig(model) {
+            const n = model.name.toLowerCase();
+            const b = model.brand;
+            let bodyColor = '#1e293b';
+            let accentColor = '#6366f1';
+            let layout = 'standard'; // pro3, dual2, ultra, s21, flip, fold, pixel, pill
+
+            if (b === 'Apple') {
+                if (n.includes('pro')) {
+                    bodyColor = n.includes('15') || n.includes('16') ? '#3f3f46' : '#312e81';
+                    accentColor = '#a855f7';
+                    layout = 'pro3';
+                } else if (n.includes('11') || n.includes('12') || n.includes('13') || n.includes('14') || n.includes('15') || n.includes('16')) {
+                    bodyColor = n.includes('16') ? '#1d4ed8' : (n.includes('13') || n.includes('14') ? '#0f172a' : '#334155');
+                    accentColor = '#38bdf8';
+                    layout = 'dual2';
+                } else if (n.includes('x')) {
+                    bodyColor = '#18181b';
+                    accentColor = '#818cf8';
+                    layout = 'pill';
+                } else {
+                    bodyColor = '#27272a';
+                    accentColor = '#94a3b8';
+                    layout = 'single';
+                }
+            } else if (b === 'Samsung') {
+                if (n.includes('z flip')) {
+                    bodyColor = '#4c1d95';
+                    accentColor = '#f472b6';
+                    layout = 'flip';
+                } else if (n.includes('z fold')) {
+                    bodyColor = '#0f172a';
+                    accentColor = '#38bdf8';
+                    layout = 'fold';
+                } else if (n.includes('ultra')) {
+                    bodyColor = '#1c1917';
+                    accentColor = '#eab308';
+                    layout = 'ultra';
+                } else if (n.includes('s21') || n.includes('s22') || n.includes('s23') || n.includes('s24') || n.includes('s25') || n.includes('a5') || n.includes('a3') || n.includes('a2') || n.includes('a1')) {
+                    bodyColor = '#1e293b';
+                    accentColor = '#34d399';
+                    layout = 'sline';
+                } else {
+                    bodyColor = '#1f2937';
+                    accentColor = '#60a5fa';
+                    layout = 'pill';
+                }
+            } else if (b === 'Google') {
+                bodyColor = '#292524';
+                accentColor = '#fb923c';
+                layout = 'pixel';
+            } else if (b === 'Xiaomi' || b === 'Honor' || b === 'Infinix') {
+                bodyColor = '#172554';
+                accentColor = '#f43f5e';
+                layout = 'pro3';
+            } else {
+                bodyColor = '#1e1b4b';
+                accentColor = '#2dd4bf';
+                layout = 'dual2';
+            }
+            return { bodyColor, accentColor, layout };
+        }
+
+        function renderPhoneVisual(model, animate = false) {
+            const wrap = document.getElementById('phone-visual-wrap');
+            if (!wrap || !model) return;
+            const cfg = getPhoneVisualConfig(model);
+            const isScreenBroken = !!state.checkedParts.pantalla;
+            const isBackBroken = !!state.checkedParts.tapaTrasera;
+            const isCamBroken = !!state.checkedParts.camaraTrasera;
+            const isChargeBroken = !!state.checkedParts.pinCarga;
+            const isLocked = state.systemFlags.accountLock || state.systemFlags.paymentDefault;
+
+            let cameraModule = '';
+            if (cfg.layout === 'pro3') {
+                cameraModule = `
+                    <rect x="26" y="22" width="44" height="46" rx="12" fill="rgba(15,23,42,0.65)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                    <circle cx="38" cy="34" r="7.5" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="38" cy="56" r="7.5" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="57" cy="45" r="7.5" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                `;
+            } else if (cfg.layout === 'dual2') {
+                cameraModule = `
+                    <rect x="26" y="22" width="38" height="42" rx="11" fill="rgba(15,23,42,0.6)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                    <circle cx="38" cy="34" r="7" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="52" cy="52" r="7" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                `;
+            } else if (cfg.layout === 'ultra') {
+                cameraModule = `
+                    <circle cx="36" cy="32" r="7.5" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="36" cy="51" r="7.5" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="36" cy="70" r="7.5" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="54" cy="41" r="4.5" fill="#090d16" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+                    <circle cx="54" cy="59" r="4.5" fill="#090d16" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+                `;
+            } else if (cfg.layout === 'sline') {
+                cameraModule = `
+                    <circle cx="36" cy="32" r="7" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="36" cy="50" r="7" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="36" cy="68" r="7" fill="#090d16" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                `;
+            } else if (cfg.layout === 'pixel') {
+                cameraModule = `
+                    <rect x="20" y="32" width="76" height="22" rx="6" fill="#090d16" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                    <circle cx="38" cy="43" r="6.5" fill="#1e293b" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="56" cy="43" r="6.5" fill="#1e293b" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                `;
+            } else if (cfg.layout === 'flip') {
+                cameraModule = `
+                    <rect x="24" y="20" width="68" height="46" rx="10" fill="#090d16" stroke="${cfg.accentColor}" stroke-width="1.8"/>
+                    <circle cx="38" cy="33" r="6.5" fill="#1e293b" stroke="${isCamBroken ? '#f43f5e' : '#fff'}" stroke-width="1.8"/>
+                    <circle cx="55" cy="33" r="6.5" fill="#1e293b" stroke="${isCamBroken ? '#f43f5e' : '#fff'}" stroke-width="1.8"/>
+                    <line x1="18" y1="90" x2="98" y2="90" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="4 3"/>
+                `;
+            } else {
+                cameraModule = `
+                    <rect x="28" y="22" width="22" height="44" rx="11" fill="#090d16" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                    <circle cx="39" cy="33" r="6" fill="#1e293b" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                    <circle cx="39" cy="54" r="6" fill="#1e293b" stroke="${isCamBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2"/>
+                `;
+            }
+
+            const crackOverlay = (isScreenBroken || isBackBroken) ? `
+                <path d="M35 20 L58 55 L42 88 L75 125 L52 162" stroke="#f43f5e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path d="M58 55 L88 44 M42 88 L22 104 M75 125 L94 115" stroke="#fb7185" stroke-width="1.5" fill="none"/>
+            ` : '';
+
+            const lockOverlay = isLocked ? `
+                <rect x="33" y="96" width="50" height="36" rx="8" fill="rgba(225,29,72,0.92)"/>
+                <text x="58" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">BLOQUEO</text>
+            ` : '';
+
+            const chargeSpark = isChargeBroken ? `
+                <circle cx="58" cy="176" r="7" fill="#f43f5e"/>
+                <text x="58" y="180" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">⚡</text>
+            ` : '';
+
+            wrap.innerHTML = `
+                <svg class="phone-svg-floating" width="116" height="186" viewBox="0 0 116 186" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${cfg.bodyColor}"/>
+                            <stop offset="100%" stop-color="#090d16"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Chasis -->
+                    <rect x="16" y="8" width="84" height="168" rx="${cfg.layout === 'ultra' ? '8' : '20'}" fill="url(#bodyGrad)" stroke="${isScreenBroken || isBackBroken ? '#f43f5e' : cfg.accentColor}" stroke-width="2.5"/>
+                    <!-- Brillo cristal -->
+                    <path d="M24 16 L66 16 L36 168 L24 168 Z" fill="rgba(255,255,255,0.05)"/>
+                    ${cameraModule}
+                    <!-- Etiqueta Modelo -->
+                    <text x="58" y="146" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="9" font-weight="800">${model.brand.toUpperCase()}</text>
+                    <text x="58" y="158" text-anchor="middle" fill="${cfg.accentColor}" font-size="7.5" font-weight="700">${model.name.slice(0, 18)}</text>
+                    ${crackOverlay}
+                    ${lockOverlay}
+                    ${chargeSpark}
+                </svg>
+            `;
+
+            if (animate) {
+                wrap.classList.remove('swap-anim');
+                void wrap.offsetWidth;
+                wrap.classList.add('swap-anim');
+            }
+        }
+
+        function renderFloatingParts() {
+            const layer = document.getElementById('floating-parts-layer');
+            const model = getCurrentModel();
+            if (!layer || !model) return;
+
+            const activeBadges = [];
+
+            // Piezas marcadas
+            PARTS_LIST.forEach(part => {
+                if (part.conditionalBack && !model.tieneTapaTrasera) return;
+                if (state.checkedParts[part.key]) {
+                    activeBadges.push({ label: part.label, svg: part.svg });
+                }
+            });
+
+            // Casillas de bloqueo marcadas
+            if (state.systemFlags.accountLock) {
+                activeBadges.push({
+                    label: 'Cuenta Bloqueada',
+                    svg: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+                });
+            }
+            if (state.systemFlags.paymentDefault) {
+                activeBadges.push({
+                    label: 'Falta de Pago',
+                    svg: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
+                });
+            }
+            if (state.systemFlags.simLock) {
+                activeBadges.push({
+                    label: 'Sin Chip / Red',
+                    svg: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 14h8v6H8z"/>'
+                });
+            }
+
+            // Posiciones orbitales alrededor del teléfono
+            const slots = [
+                'top: 12px; left: 10px;',
+                'top: 12px; right: 10px;',
+                'top: 56px; left: 6px;',
+                'top: 56px; right: 6px;',
+                'top: 102px; left: 8px;',
+                'top: 102px; right: 8px;',
+                'bottom: 26px; left: 10px;',
+                'bottom: 26px; right: 10px;',
+                'top: 145px; left: 14px;',
+                'top: 145px; right: 14px;'
+            ];
+
+            layer.innerHTML = activeBadges.map((item, idx) => {
+                const pos = slots[idx % slots.length];
+                const delay = (idx * 0.28).toFixed(2);
+                return `
+                    <div class="float-part-badge" style="${pos} animation-delay: ${delay}s, 0s;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${item.svg}</svg>
+                        <span>${item.label}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPartsGrid() {
+            const model = getCurrentModel();
+            const container = document.getElementById('parts-grid');
+            if (!model) return;
+
+            container.innerHTML = PARTS_LIST.map(part => {
+                if (part.conditionalBack && !model.tieneTapaTrasera) return '';
+
+                const checked = !!state.checkedParts[part.key];
+                const costDOP = model.parts[part.key] || 0;
+
+                return `
+                <div class="check-card ${checked ? 'checked' : ''}" onclick="togglePart('${part.key}')">
+                    <div class="check-top">
+                        <div class="check-info">
+                            <div class="check-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${part.svg}</svg>
+                            </div>
+                            <div>
+                                <div class="check-title">${part.label}</div>
+                                <div class="check-desc">${part.desc}</div>
+                            </div>
+                        </div>
+                        <div class="check-box">${checked ? '✓' : ''}</div>
+                    </div>
+                    <div class="check-bottom">
+                        <span>Repuesto Incell / genérico:</span>
+                        <span class="check-cost">${formatMoney(costDOP)}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function togglePart(key) {
+            if (state.checkedParts[key]) {
+                delete state.checkedParts[key];
+            } else {
+                state.checkedParts[key] = true;
+            }
+            renderPhoneVisual(getCurrentModel(), false);
+            renderFloatingParts();
+            renderPartsGrid();
+            calculate();
+        }
+
+        function setCosmetic(type, pct) {
+            state.cosmeticType = type;
+            state.cosmeticPct = pct;
+            ['clean', 'normal', 'rough'].forEach(k => {
+                document.getElementById(`cos-${k}`).classList.toggle('active', k === type);
+            });
+            calculate();
+        }
+
+        function toggleSystemFlag(flag) {
+            state.systemFlags[flag] = !state.systemFlags[flag];
+            updateFlagsUI();
+            renderPhoneVisual(getCurrentModel(), false);
+            renderFloatingParts();
+            calculate();
+        }
+
+        function updateFlagsUI() {
+            ['accountLock', 'paymentDefault', 'simLock'].forEach(key => {
+                const active = state.systemFlags[key];
+                document.getElementById(`flag-${key}`).classList.toggle('checked', active);
+                document.getElementById(`box-${key}`).textContent = active ? '✓' : '';
+            });
+
+            const banner = document.getElementById('risk-alert');
+            const msgs = [];
+            if (state.systemFlags.accountLock) {
+                msgs.push('⚠️ Cuenta de bloqueo activa: el teléfono baja a valor de bypass o repuestos.');
+            }
+            if (state.systemFlags.paymentDefault) {
+                msgs.push('⚠️ Falta de pago / deuda financiera: alto riesgo de bloqueo remoto por operadora o PayJoy/Knox.');
+            }
+            if (state.systemFlags.simLock) {
+                msgs.push('⚠️ No lee chip / bloqueo de red: solo funcionará por WiFi o requiere desbloqueo/reparación de señal.');
+            }
+
+            if (msgs.length > 0) {
+                banner.innerHTML = msgs.join('<br>');
+                banner.classList.add('visible');
+            } else {
+                banner.classList.remove('visible');
+            }
+        }
+
+        function setMarginType(type) {
+            state.marginType = type;
+            document.getElementById('mtype-pct').classList.toggle('active', type === 'percent');
+            document.getElementById('mtype-fix').classList.toggle('active', type === 'fixed');
+            document.getElementById('margin-pct-wrap').classList.toggle('hidden', type !== 'percent');
+            document.getElementById('margin-fix-wrap').classList.toggle('hidden', type !== 'fixed');
+            calculate();
+        }
+
+        function updateMarginPct(val) {
+            state.marginPct = parseInt(val, 10);
+            document.getElementById('margin-label').textContent = state.marginPct + '%';
+            calculate();
+        }
+
+        function calculate() {
+            const model = getCurrentModel();
+            if (!model) return;
+
+            const resaleDOP = model.resalePrice;
+            let totalDeductionsDOP = 0;
+            const deductions = [];
+
+            // 1. Estética / Detalles de uso
+            if (state.cosmeticPct > 0) {
+                const cosDOP = Math.round(resaleDOP * (state.cosmeticPct / 100));
+                totalDeductionsDOP += cosDOP;
+                deductions.push({ label: `Condición estética (-${state.cosmeticPct}%)`, amount: cosDOP });
+            }
+
+            // 2. Bloqueos de cuenta, falta de pago y chip/red
+            const lockDOP = Math.round(resaleDOP * (state.lockPenaltyPct / 100));
+            const debtDOP = Math.round(resaleDOP * (state.debtPenaltyPct / 100));
+            const simDOP = Math.round(resaleDOP * (state.simPenaltyPct / 100));
+            document.getElementById('cost-accountLock').textContent = `-${state.lockPenaltyPct}% (-${formatMoney(lockDOP)})`;
+            document.getElementById('cost-paymentDefault').textContent = `-${state.debtPenaltyPct}% (-${formatMoney(debtDOP)})`;
+            document.getElementById('cost-simLock').textContent = `-${state.simPenaltyPct}% (-${formatMoney(simDOP)})`;
+
+            if (state.systemFlags.accountLock) {
+                totalDeductionsDOP += lockDOP;
+                deductions.push({ label: `Cuenta de bloqueo (-${state.lockPenaltyPct}%)`, amount: lockDOP });
+            }
+            if (state.systemFlags.paymentDefault) {
+                totalDeductionsDOP += debtDOP;
+                deductions.push({ label: `Falta de pago / Deuda (-${state.debtPenaltyPct}%)`, amount: debtDOP });
+            }
+            if (state.systemFlags.simLock) {
+                totalDeductionsDOP += simDOP;
+                deductions.push({ label: `No lee chip / Bloqueo red (-${state.simPenaltyPct}%)`, amount: simDOP });
+            }
+
+            // 3. Piezas dañadas
+            let partsCount = 0;
+            PARTS_LIST.forEach(part => {
+                if (part.conditionalBack && !model.tieneTapaTrasera) return;
+                if (state.checkedParts[part.key]) {
+                    partsCount++;
+                    const cost = model.parts[part.key] || 0;
+                    totalDeductionsDOP += cost;
+                    deductions.push({ label: part.label, amount: cost });
+                }
+            });
+            document.getElementById('parts-counter').textContent = `${partsCount} ${partsCount === 1 ? 'pieza marcada' : 'piezas marcadas'}`;
+
+            // 4. Descuento extra manual
+            const extraRaw = parseFloat(document.getElementById('extra-amount').value) || 0;
+            const extraNote = document.getElementById('extra-note').value.trim();
+            if (extraRaw > 0) {
+                const extraDOP = state.currency === 'USD' ? extraRaw * state.exchangeRate : extraRaw;
+                totalDeductionsDOP += extraDOP;
+                deductions.push({ label: extraNote ? `Extra (${extraNote})` : 'Descuento adicional', amount: extraDOP });
+            }
+
+            // 5. Margen objetivo
+            let profitDOP = 0;
+            if (state.marginType === 'percent') {
+                profitDOP = Math.round(resaleDOP * (state.marginPct / 100));
+                document.getElementById('margin-label').textContent = state.marginPct + '%';
+            } else {
+                const fixRaw = parseFloat(document.getElementById('margin-fixed-input').value) || 0;
+                profitDOP = state.currency === 'USD' ? fixRaw * state.exchangeRate : fixRaw;
+                document.getElementById('margin-label').textContent = formatMoney(profitDOP);
+            }
+
+            const maxBuyDOP = Math.max(0, resaleDOP - totalDeductionsDOP - profitDOP);
+            const repairedResaleDOP = Math.max(0, resaleDOP - (state.systemFlags.accountLock ? lockDOP : 0) - (state.systemFlags.paymentDefault ? debtDOP : 0) - (state.systemFlags.simLock ? simDOP : 0));
+            const asIsResaleDOP = deductions.length === 0 ? resaleDOP : Math.max(0, resaleDOP - Math.round(totalDeductionsDOP * 1.15));
+
+            document.getElementById('final-offer-price').textContent = formatMoney(maxBuyDOP);
+            document.getElementById('final-offer-secondary').textContent = formatSecondary(maxBuyDOP);
+            document.getElementById('sum-resale').textContent = formatMoney(resaleDOP);
+            document.getElementById('sum-deductions').textContent = '- ' + formatMoney(totalDeductionsDOP);
+            document.getElementById('sum-profit').textContent = '- ' + formatMoney(profitDOP);
+            document.getElementById('scen-repaired').textContent = formatMoney(repairedResaleDOP);
+            document.getElementById('scen-asis').textContent = formatMoney(asIsResaleDOP);
+
+            // Grado
+            const gradeEl = document.getElementById('grade-badge');
+            if (state.systemFlags.accountLock || state.systemFlags.paymentDefault) {
+                gradeEl.textContent = 'Bloqueado · Piezas/Bypass';
+            } else if (partsCount === 0 && state.cosmeticType === 'clean') {
+                gradeEl.textContent = 'Grado A · Impecable';
+            } else if (partsCount <= 2) {
+                gradeEl.textContent = 'Grado B · Reparable';
+            } else {
+                gradeEl.textContent = 'Grado C · Múltiples fallas';
+            }
+
+            // Lista de deducciones
+            const box = document.getElementById('deductions-box');
+            const list = document.getElementById('deductions-list');
+            if (deductions.length > 0) {
+                box.classList.remove('hidden');
+                list.innerHTML = deductions.map(d =>
+                    `<li><span>• ${d.label}</span><strong class="text-danger">- ${formatMoney(d.amount)}</strong></li>`
+                ).join('');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function resetAll() {
+            state.checkedParts = {};
+            state.systemFlags = { accountLock: false, paymentDefault: false, simLock: false };
+            setCosmetic('normal', 10);
+            updateFlagsUI();
+            document.getElementById('extra-amount').value = '';
+            document.getElementById('extra-note').value = '';
+            renderPhoneVisual(getCurrentModel(), true);
+            renderFloatingParts();
+            renderPartsGrid();
+            calculate();
+            showToast('Diagnóstico reiniciado');
+        }
+
+        // Modals: Editar Costos
+        function openEditModal() {
+            const model = getCurrentModel();
+            if (!model) return;
+            document.getElementById('edit-model-title').textContent = model.name;
+            document.getElementById('edit-resale').value = model.resalePrice;
+            document.getElementById('edit-lock-pct').value = state.lockPenaltyPct;
+            document.getElementById('edit-debt-pct').value = state.debtPenaltyPct;
+            document.getElementById('edit-sim-pct').value = state.simPenaltyPct;
+
+            const container = document.getElementById('edit-parts-inputs');
+            container.innerHTML = PARTS_LIST.map(p => {
+                if (p.conditionalBack && !model.tieneTapaTrasera) return '';
+                return `<div class="form-group">
+                    <label>${p.label}</label>
+                    <input type="number" id="epart-${p.key}" class="input-field" value="${model.parts[p.key] || 0}" min="0">
+                </div>`;
+            }).join('');
+
+            document.getElementById('edit-modal').classList.add('open');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.remove('open');
+        }
+
+        function saveEditModal() {
+            const model = getCurrentModel();
+            if (!model) return;
+
+            const newResale = parseFloat(document.getElementById('edit-resale').value);
+            if (!isNaN(newResale) && newResale > 0) model.resalePrice = newResale;
+
+            const lockP = parseFloat(document.getElementById('edit-lock-pct').value);
+            const debtP = parseFloat(document.getElementById('edit-debt-pct').value);
+            const simP = parseFloat(document.getElementById('edit-sim-pct').value);
+            if (!isNaN(lockP) && lockP >= 0 && lockP <= 95) state.lockPenaltyPct = lockP;
+            if (!isNaN(debtP) && debtP >= 0 && debtP <= 95) state.debtPenaltyPct = debtP;
+            if (!isNaN(simP) && simP >= 0 && simP <= 95) state.simPenaltyPct = simP;
+
+            localStorage.setItem('tasador_v4_penalties', JSON.stringify({ lock: state.lockPenaltyPct, debt: state.debtPenaltyPct, sim: state.simPenaltyPct }));
+
+            PARTS_LIST.forEach(p => {
+                if (p.conditionalBack && !model.tieneTapaTrasera) return;
+                const inp = document.getElementById(`epart-${p.key}`);
+                if (inp) {
+                    const val = parseFloat(inp.value);
+                    if (!isNaN(val) && val >= 0) model.parts[p.key] = val;
+                }
+            });
+
+            if (model.isCustom) {
+                localStorage.setItem('tasador_v4_custom', JSON.stringify(state.models.filter(m => m.isCustom)));
+            } else {
+                const edits = JSON.parse(localStorage.getItem('tasador_v4_edits') || '{}');
+                edits[model.id] = { resalePrice: model.resalePrice, parts: model.parts };
+                localStorage.setItem('tasador_v4_edits', JSON.stringify(edits));
+            }
+
+            closeEditModal();
+            filterModels();
+            renderPartsGrid();
+            calculate();
+            showToast('Costos guardados');
+        }
+
+        function restoreDefaultModel() {
+            const model = getCurrentModel();
+            if (!model || model.isCustom) return;
+            const orig = DEFAULT_MODELS.find(m => m.id === model.id);
+            if (!orig) return;
+
+            const edits = JSON.parse(localStorage.getItem('tasador_v4_edits') || '{}');
+            delete edits[model.id];
+            localStorage.setItem('tasador_v4_edits', JSON.stringify(edits));
+
+            const idx = state.models.findIndex(m => m.id === model.id);
+            state.models[idx] = JSON.parse(JSON.stringify(orig));
+            closeEditModal();
+            filterModels();
+            selectModel(model.id);
+            showToast('Precios originales restaurados');
+        }
+
+        // Modal: Nuevo Modelo
+        function openAddModal() {
+            const container = document.getElementById('new-parts-inputs');
+            const defaults = { pantalla: 1400, pinCarga: 550, tapaTrasera: 750, camaraTrasera: 1000, camaraDelantera: 650, bateria: 750, microfono: 500, altavoz: 500, biometria: 1100 };
+            container.innerHTML = PARTS_LIST.map(p =>
+                `<div class="form-group">
+                    <label>${p.label}</label>
+                    <input type="number" id="npart-${p.key}" class="input-field" value="${defaults[p.key]}" min="0" required>
+                </div>`
+            ).join('');
+            document.getElementById('add-modal').classList.add('open');
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-modal').classList.remove('open');
+        }
+
+        function createNewModel(e) {
+            e.preventDefault();
+            const brand = document.getElementById('new-brand').value;
+            const name = document.getElementById('new-name').value.trim();
+            const resalePrice = parseFloat(document.getElementById('new-resale').value) || 8000;
+            const tieneTapaTrasera = document.getElementById('new-has-back').checked;
+
+            const parts = {};
+            PARTS_LIST.forEach(p => {
+                parts[p.key] = parseFloat(document.getElementById(`npart-${p.key}`).value) || 0;
+            });
+
+            const newModel = { id: 'custom-' + Date.now(), brand, name, resalePrice, tieneTapaTrasera, isCustom: true, parts };
+            state.models.unshift(newModel);
+            localStorage.setItem('tasador_v4_custom', JSON.stringify(state.models.filter(m => m.isCustom)));
+
+            closeAddModal();
+            document.getElementById('add-form').reset();
+            state.selectedBrand = 'Todos';
+            renderBrandPills();
+            filterModels();
+            selectModel(newModel.id);
+            showToast('Modelo agregado');
+        }
+
+        // Copiar al portapapeles
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copiado al portapapeles');
+            } catch (err) {
+                showToast('Error al copiar');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyCustomerOffer() {
+            const model = getCurrentModel();
+            const offer = document.getElementById('final-offer-price').textContent;
+            const issues = [];
+
+            if (state.systemFlags.accountLock) issues.push('• Cuenta de bloqueo activa');
+            if (state.systemFlags.paymentDefault) issues.push('• Falta de pago / bloqueo financiero');
+            if (state.systemFlags.simLock) issues.push('• No lee chip / bloqueo de red');
+            if (state.cosmeticType === 'normal') issues.push('• Detalles estéticos de uso normal');
+            if (state.cosmeticType === 'rough') issues.push('• Carcasa maltratada / golpes');
+
+            PARTS_LIST.forEach(p => {
+                if (p.conditionalBack && !model.tieneTapaTrasera) return;
+                if (state.checkedParts[p.key]) issues.push(`• ${p.label}`);
+            });
+
+            let msg = `📱 *OFERTA DE COMPRA (SEGUNDA MANO)*\n`;
+            msg += `*Técnico:* @matos_aventura\n`;
+            msg += `*Equipo:* ${model.brand} ${model.name}\n`;
+            msg += issues.length ? `\n⚠️ *Detalles detectados:*\n${issues.join('\n')}\n` : `\n✅ *Estado:* Funcional sin fallas.\n`;
+            msg += `\n💰 *Oferta máxima:* ${offer}`;
+            copyText(msg);
+        }
+
+        function copyWorkshopReport() {
+            const model = getCurrentModel();
+            const report = [
+                `🔧 *REPORTE INTERNO @matos_aventura*`,
+                `Equipo: ${model.brand} ${model.name}`,
+                `Reventa Usado: ${document.getElementById('sum-resale').textContent}`,
+                `Descuentos: ${document.getElementById('sum-deductions').textContent}`,
+                `Ganancia Neta: ${document.getElementById('sum-profit').textContent}`,
+                `Compra Máxima: ${document.getElementById('final-offer-price').textContent}`,
+                `Venta Tal Cual: ${document.getElementById('scen-asis').textContent}`
+            ].join('\n');
+            copyText(report);
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function openInstagram(e) {
+            e.preventDefault();
+            const url = 'https://www.instagram.com/matos_aventura?lqvp=OXdrMjc5YWtvb3Fw';
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win || win.closed || typeof win.closed === 'undefined') {
+                copyText(url);
+                showToast('Enlace de @matos_aventura copiado (pégalo en tu navegador)');
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+
+        // ---------------- ASISTENTE VISUAL LOCAL (módulo opcional) ----------------
+        let localVisionPipeline = null;
+        let localAIReady = false;
+        const LOCAL_AI_MODEL = 'HuggingFaceTB/SmolVLM-256M-Instruct';
+
+        function aiStatus(message) {
+            const el = document.getElementById('ai-progress');
+            if (el) el.textContent = message;
+        }
+
+        function aiSetBadge(message) {
+            const el = document.getElementById('ai-status');
+            if (el) el.textContent = message;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const media = document.getElementById('ai-media');
+            if (media) media.addEventListener('change', () => {
+                const preview = document.getElementById('ai-preview');
+                preview.innerHTML = '';
+                [...media.files].slice(0, 8).forEach(file => {
+                    const item = document.createElement('div');
+                    item.style.cssText = 'font-size:11px;padding:6px 9px;background:var(--bg-secondary);border-radius:8px;max-width:160px;overflow:hidden;text-overflow:ellipsis;';
+                    item.textContent = (file.type.startsWith('video/') ? '🎥 ' : '📷 ') + file.name;
+                    preview.appendChild(item);
+                });
+            });
+            if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW:', err));
+            }
+        });
+
+        async function installLocalAI() {
+            const button = document.getElementById('ai-install-btn');
+            button.disabled = true;
+            aiSetBadge('Preparando…');
+            aiStatus('Conectando para descargar el motor y el modelo. Esta descarga puede ser grande y requiere Wi-Fi o datos. No cierres la aplicación.');
+            try {
+                const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
+                env.allowRemoteModels = true;
+                env.useBrowserCache = true;
+                aiStatus('Descargando y preparando el modelo visual ' + LOCAL_AI_MODEL + '. El tiempo depende de tu conexión y memoria disponible…');
+                try {
+                    localVisionPipeline = await pipeline('image-text-to-text', LOCAL_AI_MODEL, { device: 'webgpu', dtype: 'q4' });
+                } catch (gpuError) {
+                    console.warn('WebGPU no disponible; probando CPU/WASM', gpuError);
+                    aiStatus('WebGPU no pudo iniciar. Intentando modo CPU; puede ser más lento…');
+                    localVisionPipeline = await pipeline('image-text-to-text', LOCAL_AI_MODEL, { dtype: 'q8' });
+                }
+                localAIReady = true;
+                document.getElementById('ai-analyze-btn').disabled = false;
+                aiSetBadge('Modelo cargado');
+                aiStatus('IA preparada. El modelo se guarda en la caché del navegador cuando el navegador lo permite. Para comprobar el modo sin conexión, cierra y vuelve a abrir la aplicación sin internet.');
+                button.textContent = '✓ IA preparada';
+            } catch (error) {
+                console.error(error);
+                aiSetBadge('No se pudo instalar');
+                aiStatus('No se pudo descargar o iniciar el modelo. Comprueba internet, espacio libre y compatibilidad del navegador. Detalle: ' + (error?.message || error));
+                button.disabled = false;
+            }
+        }
+
+        async function aiGetImageFiles(files) {
+            const images = [];
+            for (const file of [...files].slice(0, 6)) {
+                if (file.type.startsWith('image/')) {
+                    images.push(file);
+                } else if (file.type.startsWith('video/')) {
+                    const url = URL.createObjectURL(file);
+                    try {
+                        const video = document.createElement('video');
+                        video.muted = true; video.playsInline = true; video.preload = 'metadata'; video.src = url;
+                        await new Promise((resolve, reject) => { video.onloadeddata = resolve; video.onerror = reject; });
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.min(video.videoWidth || 640, 768);
+                        canvas.height = Math.round(canvas.width * (video.videoHeight || 480) / (video.videoWidth || 640));
+                        const ctx = canvas.getContext('2d');
+                        const times = [0, Math.max(0, (video.duration || 1) * 0.45), Math.max(0, (video.duration || 1) * 0.85)];
+                        for (const time of times) {
+                            video.currentTime = time;
+                            await new Promise(resolve => { video.onseeked = resolve; setTimeout(resolve, 1200); });
+                            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+                            if (blob) images.push(blob);
+                        }
+                    } catch (e) { console.warn('No se pudo extraer fotogramas del video', e); }
+                    URL.revokeObjectURL(url);
+                }
+            }
+            return images.slice(0, 6);
+        }
+
+        async function analyzePhoneMedia() {
+            if (!localAIReady || !localVisionPipeline) return;
+            const files = document.getElementById('ai-media').files;
+            if (!files || !files.length) { aiStatus('Primero selecciona fotos o un video.'); return; }
+            const button = document.getElementById('ai-analyze-btn');
+            button.disabled = true;
+            document.getElementById('ai-result').textContent = '';
+            try {
+                const images = await aiGetImageFiles(files);
+                if (!images.length) throw new Error('No se pudieron leer imágenes del archivo seleccionado.');
+                const catalog = state.models.map(m => ({ id: m.id, brand: m.brand, name: m.name }));
+                const prompt = `Eres un asistente de inspección visual de teléfonos usados. Examina las imágenes y responde SOLO JSON válido, sin Markdown, con esta estructura: {"brand":"marca o desconocido","model":"modelo exacto o desconocido","model_id":"id exacto del catálogo o null","confidence":"alta|media|baja","visible_faults":["pantalla","tapaTrasera","camaraTrasera"],"cosmetic":"clean|normal|rough","observations":["..."],"uncertain":["..."]}. Catálogo permitido: ${JSON.stringify(catalog)}. Selecciona model_id únicamente si el modelo coincide razonablemente con un registro. Marca SOLO daños físicamente visibles y evidentes: pantalla rota/manchada/líneas => pantalla; tapa trasera rota/despegada => tapaTrasera; lente/cámara trasera visiblemente rota => camaraTrasera. No deduzcas batería, carga, cámaras funcionales, micrófono, altavoz, huella, SIM, señal, cuentas ni deuda a partir de fotos. Si no se ve claramente, déjalo fuera. No inventes detalles ni fuerces un modelo.`;
+                let answer = '';
+                for (let i = 0; i < images.length; i++) {
+                    aiStatus(`Analizando imagen ${i + 1} de ${images.length} en el teléfono…`);
+                    const result = await localVisionPipeline([{ role: 'user', content: [ { type: 'image', image: images[i] }, { type: 'text', text: prompt } ] }], { max_new_tokens: 350 });
+                    answer += '\n' + extractVisionText(result);
+                }
+                const parsed = parseAIResult(answer);
+                if (!parsed) throw new Error('La IA no devolvió un resultado estructurado. Prueba con fotos más claras, una por una.');
+                applyAIInspection(parsed);
+            } catch (error) {
+                console.error(error);
+                aiStatus('No se pudo completar el análisis: ' + (error?.message || error));
+            } finally { button.disabled = false; }
+        }
+
+        function extractVisionText(result) {
+            if (typeof result === 'string') return result;
+            if (Array.isArray(result)) {
+                const last = result[result.length - 1];
+                if (typeof last === 'string') return last;
+                if (last?.generated_text) return typeof last.generated_text === 'string' ? last.generated_text : JSON.stringify(last.generated_text);
+                return JSON.stringify(last || result);
+            }
+            return result?.generated_text || result?.text || JSON.stringify(result);
+        }
+
+        function parseAIResult(raw) {
+            const text = String(raw).replace(/```(?:json)?/gi, '').replace(/```/g, '');
+            const start = text.indexOf('{'); const end = text.lastIndexOf('}');
+            if (start < 0 || end <= start) return null;
+            try { return JSON.parse(text.slice(start, end + 1)); } catch { return null; }
+        }
+
+        function applyAIInspection(data) {
+            const output = [];
+            const matched = state.models.find(m => m.id === data.model_id);
+            if (matched) {
+                state.selectedBrand = 'Todos';
+                renderBrandPills();
+                filterModels();
+                selectModel(matched.id);
+                output.push('Modelo seleccionado: ' + matched.brand + ' ' + matched.name);
+            } else {
+                output.push('Modelo estimado: ' + (data.brand || 'desconocido') + ' ' + (data.model || 'desconocido') + '. No se seleccionó automáticamente porque no hubo coincidencia segura en el catálogo.');
+            }
+            const allowed = new Set(['pantalla', 'tapaTrasera', 'camaraTrasera']);
+            const detected = Array.isArray(data.visible_faults) ? data.visible_faults.filter(k => allowed.has(k)) : [];
+            detected.forEach(key => {
+                if (key === 'tapaTrasera' && !getCurrentModel().tieneTapaTrasera) return;
+                if (!state.checkedParts[key]) togglePart(key);
+            });
+            if (detected.length) output.push('Daños visibles marcados: ' + detected.join(', '));
+            else output.push('No se marcaron daños visibles.');
+            if (Array.isArray(data.observations) && data.observations.length) output.push('Observaciones: ' + data.observations.join('; '));
+            if (Array.isArray(data.uncertain) && data.uncertain.length) output.push('Revisar manualmente: ' + data.uncertain.join('; '));
+            output.push('Confianza estimada: ' + (data.confidence || 'no indicada'));
+            document.getElementById('ai-result').textContent = output.join('\n');
+            aiStatus('Análisis terminado. Revisa las marcas antes de aceptar el precio. El tasador original ya recalculó usando sus propias fórmulas.');
+            const card = document.getElementById('ai-assistant-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        // -------------------------------------------------------------------------
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

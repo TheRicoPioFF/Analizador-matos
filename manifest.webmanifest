@@ -1,0 +1,10 @@
+{
+  "name": "Matos Aventuras - Tasador de Teléfonos",
+  "short_name": "Tasador Matos",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "description": "Tasador de compra y reventa con análisis visual local"
+}

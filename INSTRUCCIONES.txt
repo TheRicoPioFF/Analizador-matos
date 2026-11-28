@@ -1,0 +1,30 @@
+MATOS AVENTURAS — TASADOR CON ASISTENTE VISUAL (PAQUETE PWA)
+
+IMPORTANTE
+- El archivo index.html conserva el cotizador original y sus fórmulas; el asistente visual se añadió aparte.
+- El primer uso de “Instalar IA (una vez)” necesita internet para descargar Transformers.js y el modelo SmolVLM-256M-Instruct. El tamaño real depende de los archivos/formatos que el navegador solicite.
+- La IA procesa imágenes en el dispositivo. El service worker intenta guardar la aplicación y recursos descargados en caché. El modo offline debe comprobarse en tu navegador después de completar la instalación; no se garantiza si Android limpia la caché o si el navegador no conserva todos los archivos del modelo.
+- Para instalar como aplicación, PWA necesita abrirse desde HTTPS (o localhost). Abrir index.html directamente desde Descargas no habilita service workers.
+
+INSTALACIÓN EN ANDROID
+1. Descomprime este ZIP en una computadora o sube la carpeta a un alojamiento HTTPS estático (por ejemplo GitHub Pages).
+2. Abre el enlace HTTPS en Chrome o Samsung Internet en el Samsung S20 Ultra.
+3. Espera que cargue y pulsa “Instalar IA (una vez)” con Wi-Fi y suficiente espacio libre. Mantén la pantalla encendida hasta terminar.
+4. En el menú del navegador elige “Añadir a pantalla de inicio” o “Instalar aplicación”.
+5. Abre la aplicación instalada, vuelve a probar el análisis y luego activa modo avión para comprobar qué recursos quedaron disponibles offline.
+
+USO
+- Selecciona fotos del frente, parte trasera y laterales; también admite video y extrae hasta tres fotogramas.
+- Pulsa Analizar teléfono. Si hay una coincidencia exacta con el catálogo, selecciona el modelo y marca solo los daños visuales compatibles con el tasador.
+- Revisa el resultado. La cotización se calcula con el motor original.
+- La IA no debe decidir fallas internas ni bloqueos: prueba carga, batería, cámaras, audio, biometría, SIM, cuentas y deudas manualmente.
+
+LIMITACIONES CONOCIDAS
+- La identificación visual de modelos parecidos puede fallar; confirma siempre el modelo exacto y la capacidad.
+- La detección de grietas, manchas o piezas rotas depende de la iluminación y del ángulo de la foto.
+- WebGPU depende del soporte del navegador; el código intenta CPU/WASM como alternativa, pero puede ser lento o quedarse sin memoria en teléfonos.
+- El modelo es pequeño y generalista; no está entrenado específicamente para diagnóstico técnico de teléfonos.
+- No se modificaron las fórmulas de calculate(), ni los valores de precios existentes.
+
+TECNOLOGÍA Y LICENCIA
+Transformers.js (Apache-2.0) y HuggingFaceTB/SmolVLM-256M-Instruct (licencia indicada en su ficha del modelo: Apache-2.0). El paquete no incluye los pesos del modelo; se descargan la primera vez.
