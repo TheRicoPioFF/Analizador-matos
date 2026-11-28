@@ -2361,7 +2361,8 @@
         // ---------------- ASISTENTE VISUAL LOCAL (módulo opcional) ----------------
         let localVisionPipeline = null;
         let localAIReady = false;
-        const LOCAL_AI_MODEL = 'HuggingFaceTB/SmolVLM-256M-Instruct';
+        const LOCAL_AI_MODEL = 'Xenova/clip-vit-base-patch32';
+        const LOCAL_AI_TASK = 'zero-shot-image-classification';
 
         function aiStatus(message) {
             const el = document.getElementById('ai-progress');
@@ -2394,23 +2395,23 @@
             const button = document.getElementById('ai-install-btn');
             button.disabled = true;
             aiSetBadge('Preparando…');
-            aiStatus('Conectando para descargar el motor y el modelo. Esta descarga puede ser grande y requiere Wi-Fi o datos. No cierres la aplicación.');
+            aiStatus('Conectando para descargar el clasificador visual compatible. Esta descarga requiere internet la primera vez. No cierres la aplicación.');
             try {
                 const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
                 env.allowRemoteModels = true;
                 env.useBrowserCache = true;
-                aiStatus('Descargando y preparando el modelo visual ' + LOCAL_AI_MODEL + '. El tiempo depende de tu conexión y memoria disponible…');
+                aiStatus('Descargando y preparando ' + LOCAL_AI_MODEL + ' con la tarea compatible ' + LOCAL_AI_TASK + '. El tiempo depende de tu conexión y memoria disponible…');
                 try {
-                    localVisionPipeline = await pipeline('image-text-to-text', LOCAL_AI_MODEL, { device: 'webgpu', dtype: 'q4' });
+                    localVisionPipeline = await pipeline(LOCAL_AI_TASK, LOCAL_AI_MODEL, { device: 'webgpu', dtype: 'fp16' });
                 } catch (gpuError) {
                     console.warn('WebGPU no disponible; probando CPU/WASM', gpuError);
                     aiStatus('WebGPU no pudo iniciar. Intentando modo CPU; puede ser más lento…');
-                    localVisionPipeline = await pipeline('image-text-to-text', LOCAL_AI_MODEL, { dtype: 'q8' });
+                    localVisionPipeline = await pipeline(LOCAL_AI_TASK, LOCAL_AI_MODEL, { device: 'wasm', dtype: 'q8' });
                 }
                 localAIReady = true;
                 document.getElementById('ai-analyze-btn').disabled = false;
                 aiSetBadge('Modelo cargado');
-                aiStatus('IA preparada. El modelo se guarda en la caché del navegador cuando el navegador lo permite. Para comprobar el modo sin conexión, cierra y vuelve a abrir la aplicación sin internet.');
+                aiStatus('Clasificador visual preparado. Se guarda en la caché del navegador cuando sea posible. Es una clasificación orientativa, no un modelo generativo: verifica manualmente los daños y el modelo antes de tasar.');
                 button.textContent = '✓ IA preparada';
             } catch (error) {
                 console.error(error);
@@ -2461,15 +2462,41 @@
                 const images = await aiGetImageFiles(files);
                 if (!images.length) throw new Error('No se pudieron leer imágenes del archivo seleccionado.');
                 const catalog = state.models.map(m => ({ id: m.id, brand: m.brand, name: m.name }));
-                const prompt = `Eres un asistente de inspección visual de teléfonos usados. Examina las imágenes y responde SOLO JSON válido, sin Markdown, con esta estructura: {"brand":"marca o desconocido","model":"modelo exacto o desconocido","model_id":"id exacto del catálogo o null","confidence":"alta|media|baja","visible_faults":["pantalla","tapaTrasera","camaraTrasera"],"cosmetic":"clean|normal|rough","observations":["..."],"uncertain":["..."]}. Catálogo permitido: ${JSON.stringify(catalog)}. Selecciona model_id únicamente si el modelo coincide razonablemente con un registro. Marca SOLO daños físicamente visibles y evidentes: pantalla rota/manchada/líneas => pantalla; tapa trasera rota/despegada => tapaTrasera; lente/cámara trasera visiblemente rota => camaraTrasera. No deduzcas batería, carga, cámaras funcionales, micrófono, altavoz, huella, SIM, señal, cuentas ni deuda a partir de fotos. Si no se ve claramente, déjalo fuera. No inventes detalles ni fuerces un modelo.`;
-                let answer = '';
+                const faultCandidates = [
+                    { label: 'pantalla rota o agrietada de un teléfono', key: 'pantalla' },
+                    { label: 'pantalla de teléfono con manchas, líneas o píxeles dañados', key: 'pantalla' },
+                    { label: 'tapa trasera de vidrio rota o agrietada', key: 'tapaTrasera' },
+                    { label: 'lente de cámara trasera rota o agrietada', key: 'camaraTrasera' },
+                    { label: 'teléfono en buen estado, sin daños visibles', key: null }
+                ];
+                const modelLabels = catalog.map(m => `${m.brand} ${m.name}`);
+                const candidates = [...new Set([...modelLabels, ...faultCandidates.map(x => x.label)])];
+                const faultScores = {};
+                const modelScores = {};
                 for (let i = 0; i < images.length; i++) {
-                    aiStatus(`Analizando imagen ${i + 1} de ${images.length} en el teléfono…`);
-                    const result = await localVisionPipeline([{ role: 'user', content: [ { type: 'image', image: images[i] }, { type: 'text', text: prompt } ] }], { max_new_tokens: 350 });
-                    answer += '\n' + extractVisionText(result);
+                    aiStatus(`Comparando imagen ${i + 1} de ${images.length} localmente…`);
+                    const result = await localVisionPipeline(images[i], candidates);
+                    for (const item of (result || [])) {
+                        if (faultCandidates.some(f => f.label === item.label)) faultScores[item.label] = Math.max(faultScores[item.label] || 0, item.score || 0);
+                        else modelScores[item.label] = Math.max(modelScores[item.label] || 0, item.score || 0);
+                    }
                 }
-                const parsed = parseAIResult(answer);
-                if (!parsed) throw new Error('La IA no devolvió un resultado estructurado. Prueba con fotos más claras, una por una.');
+                const bestModel = Object.entries(modelScores).sort((a,b)=>b[1]-a[1])[0];
+                const matched = bestModel && bestModel[1] >= 0.30 ? catalog.find(m => `${m.brand} ${m.name}` === bestModel[0]) : null;
+                const detectedFaults = [];
+                for (const f of faultCandidates) {
+                    if (f.key && (faultScores[f.label] || 0) >= 0.28 && !detectedFaults.includes(f.key)) detectedFaults.push(f.key);
+                }
+                const parsed = {
+                    brand: matched?.brand || 'no identificado con seguridad',
+                    model: matched?.name || bestModel?.[0] || 'desconocido',
+                    model_id: matched?.id || null,
+                    confidence: matched ? 'media' : 'baja',
+                    visible_faults: detectedFaults,
+                    cosmetic: detectedFaults.length ? 'rough' : 'normal',
+                    observations: ['Clasificación visual local orientativa; revisa manualmente cada daño antes de confirmar.'],
+                    uncertain: ['Este clasificador no es un asistente conversacional y puede confundir modelos o daños. No confirma fallas internas.']
+                };
                 applyAIInspection(parsed);
             } catch (error) {
                 console.error(error);
